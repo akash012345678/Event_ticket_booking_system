@@ -6,17 +6,38 @@ export const notFoundHandler = (req, _res, next) => {
 };
 
 export const errorHandler = (err, _req, res, _next) => {
-  const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal server error';
+  let statusCode = err.statusCode || 500;
+  let message = err.message || 'Internal server error';
+  let details = err.details || null;
+
+  if (err.code === 11000) {
+    statusCode = 409;
+    const field = Object.keys(err.keyValue || {})[0] || 'field';
+    message = `An account with this ${field} already exists.`;
+  } else if (err.name === 'ValidationError') {
+    statusCode = 400;
+    const messages = Object.values(err.errors || {}).map((e) => e.message);
+    message = messages[0] || 'Validation failed.';
+    details = messages;
+  } else if (err.name === 'JsonWebTokenError') {
+    statusCode = 401;
+    message = 'Invalid authentication token.';
+  } else if (err.name === 'TokenExpiredError') {
+    statusCode = 401;
+    message = 'Session expired. Please sign in again.';
+  } else if (err.name === 'CastError') {
+    statusCode = 400;
+    message = 'Invalid identifier format.';
+  }
 
   const payload = {
     success: false,
-    status: err.status || 'error',
+    status: `${statusCode}`.startsWith('4') ? 'fail' : 'error',
     message,
   };
 
-  if (err.details) {
-    payload.details = err.details;
+  if (details) {
+    payload.details = details;
   }
 
   if (env.nodeEnv !== 'production' && err.stack) {

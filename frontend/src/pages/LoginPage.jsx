@@ -1,20 +1,55 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import Button from '../components/Button';
 import Card from '../components/Card';
+import { useAuth } from '../hooks/useAuth';
+import {
+  getApiErrorMessage,
+  getDefaultRouteForRole,
+} from '../utils/authRedirects';
 
 const LoginPage = () => {
+  const { login, user, isAuthenticated, loading } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
-  const [submittedNotice, setSubmittedNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    if (!loading && isAuthenticated && user) {
+      navigate(getDefaultRouteForRole(user.role), { replace: true });
+    }
+  }, [loading, isAuthenticated, user, navigate]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmittedNotice(
-      'Authentication API integration is scheduled for the next milestone. Use the Organizer Dashboard link below to preview the console.'
-    );
+    setError('');
+
+    const email = form.email.trim();
+    if (!email || !form.password) {
+      setError('Please enter both your email address and password.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const signedInUser = await login({ email, password: form.password });
+      const requestedPath = location.state?.from?.pathname;
+      const target =
+        requestedPath && requestedPath !== '/login' && requestedPath !== '/register'
+          ? requestedPath
+          : getDefaultRouteForRole(signedInUser.role);
+      navigate(target, { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Invalid email or password.'));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -39,9 +74,13 @@ const LoginPage = () => {
             </p>
           </div>
 
-          {submittedNotice && (
-            <div className="mt-5 rounded-xl border border-blue-500/30 bg-blue-500/10 p-3.5 text-xs leading-relaxed text-blue-200">
-              {submittedNotice}
+          {error && (
+            <div
+              role="alert"
+              className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-200"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <span>{error}</span>
             </div>
           )}
 
@@ -59,9 +98,10 @@ const LoginPage = () => {
                   id="login-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="organizer@venueflow.io"
+                  placeholder="you@example.com"
                   className="w-full rounded-xl border border-slate-700/80 bg-[#070B14] py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -80,6 +120,7 @@ const LoginPage = () => {
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   required
+                  autoComplete="current-password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   placeholder="••••••••"
@@ -100,8 +141,21 @@ const LoginPage = () => {
               </div>
             </div>
 
-            <Button type="submit" variant="primary" size="lg" className="w-full mt-2">
-              Sign In
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              disabled={submitting}
+              className="w-full mt-2"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                'Sign In'
+              )}
             </Button>
           </form>
 
@@ -113,14 +167,6 @@ const LoginPage = () => {
                 className="font-medium text-blue-400 hover:text-blue-300"
               >
                 Create one
-              </Link>
-            </p>
-            <p className="mt-2">
-              <Link
-                to="/dashboard"
-                className="text-xs text-slate-400 underline underline-offset-4 hover:text-slate-200"
-              >
-                Preview Organizer Dashboard
               </Link>
             </p>
           </div>

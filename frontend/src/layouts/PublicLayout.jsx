@@ -1,18 +1,28 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LogOut, Menu, X } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import Button from '../components/Button';
+import { useAuth } from '../hooks/useAuth';
+import { getDefaultRouteForRole } from '../utils/authRedirects';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 const PublicLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
       isActive ? 'text-blue-400' : 'text-slate-300 hover:text-white'
     }`;
+
+  const handleLogout = async () => {
+    setMobileOpen(false);
+    await logout();
+    navigate('/', { replace: true });
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#070B14] text-slate-100">
@@ -21,28 +31,50 @@ const PublicLayout = () => {
           <BrandLogo />
 
           <nav className="hidden items-center gap-8 md:flex">
-            <a href="/#features" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+            <a
+              href="/#features"
+              className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
               Features
             </a>
             <NavLink to="/events" className={navLinkClass}>
               Events
             </NavLink>
-            <NavLink to="/dashboard" className={navLinkClass}>
-              Organizer Dashboard
-            </NavLink>
+            {isAuthenticated &&
+              (user?.role === 'organizer' || user?.role === 'admin') && (
+                <NavLink to="/dashboard" className={navLinkClass}>
+                  Organizer Dashboard
+                </NavLink>
+              )}
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <Link to="/login">
-              <Button variant="ghost" size="sm">
-                Sign In
-              </Button>
-            </Link>
-            <Link to="/register">
-              <Button variant="primary" size="sm">
-                Get Started
-              </Button>
-            </Link>
+            {isAuthenticated && user ? (
+              <>
+                <Link to={getDefaultRouteForRole(user.role)}>
+                  <Button variant="secondary" size="sm">
+                    {user.name}
+                  </Button>
+                </Link>
+                <Button variant="ghost" size="sm" onClick={handleLogout}>
+                  <LogOut className="h-4 w-4" />
+                  <span>Sign Out</span>
+                </Button>
+              </>
+            ) : (
+              <>
+                <Link to="/login">
+                  <Button variant="ghost" size="sm">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link to="/register">
+                  <Button variant="primary" size="sm">
+                    Get Started
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
 
           <button
@@ -72,25 +104,48 @@ const PublicLayout = () => {
               >
                 Events
               </Link>
-              <Link
-                to="/dashboard"
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-slate-300 hover:text-white"
-              >
-                Organizer Dashboard
-              </Link>
-              <div className="flex gap-3 pt-2">
-                <Link to="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" size="sm" className="w-full">
-                    Sign In
+              {isAuthenticated && user ? (
+                <div className="flex gap-3 pt-2">
+                  <Link
+                    to={getDefaultRouteForRole(user.role)}
+                    className="flex-1"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <Button variant="secondary" size="sm" className="w-full">
+                      Workspace
+                    </Button>
+                  </Link>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="flex-1"
+                  >
+                    Sign Out
                   </Button>
-                </Link>
-                <Link to="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="primary" size="sm" className="w-full">
-                    Get Started
-                  </Button>
-                </Link>
-              </div>
+                </div>
+              ) : (
+                <div className="flex gap-3 pt-2">
+                  <Link
+                    to="/login"
+                    className="flex-1"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <Button variant="outline" size="sm" className="w-full">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="flex-1"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <Button variant="primary" size="sm" className="w-full">
+                      Get Started
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -105,9 +160,6 @@ const PublicLayout = () => {
           <BrandLogo size="sm" />
           <p>© {CURRENT_YEAR} VenueFlow. Event Management & Ticket Booking Platform.</p>
           <div className="flex items-center gap-6">
-            <Link to="/dashboard" className="hover:text-white transition-colors">
-              Dashboard
-            </Link>
             <Link to="/events" className="hover:text-white transition-colors">
               Events
             </Link>

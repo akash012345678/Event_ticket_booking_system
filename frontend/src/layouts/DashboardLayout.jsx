@@ -1,18 +1,38 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   CalendarDays,
   LayoutDashboard,
+  LogOut,
   Menu,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
 import ApiStatusPill from '../components/ApiStatusPill';
+import Badge from '../components/Badge';
+import { useAuth } from '../hooks/useAuth';
 
-const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-  { to: '/events', label: 'Events', icon: CalendarDays },
+const ALL_NAV_ITEMS = [
+  {
+    to: '/dashboard',
+    label: 'Overview',
+    icon: LayoutDashboard,
+    roles: ['organizer', 'admin'],
+  },
+  {
+    to: '/events',
+    label: 'Events',
+    icon: CalendarDays,
+    roles: ['attendee', 'organizer', 'admin'],
+  },
+  {
+    to: '/admin',
+    label: 'Admin Console',
+    icon: ShieldCheck,
+    roles: ['admin'],
+  },
 ];
 
 const navClass = ({ isActive }) =>
@@ -22,68 +42,122 @@ const navClass = ({ isActive }) =>
       : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-100 border border-transparent'
   }`;
 
-const SidebarContent = ({ onNavigate }) => (
-  <div className="flex h-full flex-col justify-between p-4">
-    <div>
-      <div className="px-2 py-2">
-        <BrandLogo size="sm" />
-      </div>
+const getInitials = (name) => {
+  if (!name) return 'VF';
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
+};
 
-      <p className="mt-6 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-        Organizer Workspace
-      </p>
+const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
+  const visibleItems = isAuthenticated
+    ? ALL_NAV_ITEMS.filter((item) => item.roles.includes(user?.role))
+    : ALL_NAV_ITEMS.filter((item) => item.to === '/events');
 
-      <nav className="mt-2 space-y-1.5">
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            onClick={onNavigate}
-            className={navClass}
-          >
-            <Icon className="h-4 w-4" />
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </nav>
-    </div>
-
-    <div className="space-y-3 border-t border-slate-800/80 pt-4">
-      <Link
-        to="/"
-        className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-white transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>Back to Landing</span>
-      </Link>
-      <div className="rounded-xl border border-slate-800 bg-[#070B14] p-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600/20 text-xs font-bold text-blue-400 border border-blue-500/30">
-            VF
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-white">
-              Organizer Preview
-            </p>
-            <p className="truncate text-[11px] text-slate-400">
-              organizer@venueflow.io
-            </p>
-          </div>
+  return (
+    <div className="flex h-full flex-col justify-between p-4">
+      <div>
+        <div className="px-2 py-2">
+          <BrandLogo size="sm" />
         </div>
+
+        <p className="mt-6 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          Workspace
+        </p>
+
+        <nav className="mt-2 space-y-1.5">
+          {visibleItems.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={onNavigate}
+              className={navClass}
+            >
+              <Icon className="h-4 w-4" />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+
+      <div className="space-y-3 border-t border-slate-800/80 pt-4">
+        <Link
+          to="/"
+          onClick={onNavigate}
+          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Landing</span>
+        </Link>
+
+        {isAuthenticated && user ? (
+          <div className="rounded-xl border border-slate-800 bg-[#070B14] p-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-blue-500/30 bg-blue-600/20 text-xs font-bold text-blue-400">
+                {getInitials(user.name)}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-white">
+                  {user.name}
+                </p>
+                <p className="truncate text-[11px] text-slate-400">
+                  {user.email}
+                </p>
+              </div>
+            </div>
+            <div className="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2.5">
+              <Badge variant="published">{user.role}</Badge>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-slate-800 bg-[#070B14] p-3 text-center">
+            <p className="text-xs text-slate-400">Browsing as guest</p>
+            <Link
+              to="/login"
+              className="mt-2 inline-block text-xs font-medium text-blue-400 hover:text-blue-300"
+            >
+              Sign in to your account
+            </Link>
+          </div>
+        )}
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    setSidebarOpen(false);
+    await logout();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <div className="min-h-screen bg-[#070B14] text-slate-100 lg:flex">
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-slate-800/80 bg-[#0B1120] lg:block">
         <div className="sticky top-0 h-screen">
-          <SidebarContent onNavigate={undefined} />
+          <SidebarContent
+            user={user}
+            isAuthenticated={isAuthenticated}
+            onLogout={handleLogout}
+            onNavigate={undefined}
+          />
         </div>
       </aside>
 
@@ -103,7 +177,12 @@ const DashboardLayout = () => {
             >
               <X className="h-5 w-5" />
             </button>
-            <SidebarContent onNavigate={() => setSidebarOpen(false)} />
+            <SidebarContent
+              user={user}
+              isAuthenticated={isAuthenticated}
+              onLogout={handleLogout}
+              onNavigate={() => setSidebarOpen(false)}
+            />
           </aside>
         </div>
       )}
