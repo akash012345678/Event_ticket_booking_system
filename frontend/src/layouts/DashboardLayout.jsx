@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   CalendarDays,
+  Compass,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
   ShieldCheck,
   Ticket,
+  User,
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
@@ -15,40 +18,29 @@ import ApiStatusPill from '../components/ApiStatusPill';
 import Badge from '../components/Badge';
 import { useAuth } from '../hooks/useAuth';
 
-const ALL_NAV_ITEMS = [
-  {
-    to: '/dashboard',
-    label: 'Overview',
-    icon: LayoutDashboard,
-    roles: ['organizer', 'admin'],
-  },
-  {
-    to: '/customer',
-    label: 'Dashboard',
-    icon: LayoutDashboard,
-    roles: ['attendee'],
-  },
-  {
-    to: '/events',
-    label: 'Events',
-    icon: CalendarDays,
-    roles: ['attendee', 'organizer', 'admin'],
-  },
-  {
-    to: '/bookings',
-    label: 'My Bookings',
-    icon: Ticket,
-    roles: ['attendee'],
-  },
-  {
-    to: '/admin',
-    label: 'Admin Console',
-    icon: ShieldCheck,
-    roles: ['admin'],
-  },
-];
+const NAV_BY_ROLE = {
+  admin: [
+    { to: '/admin', label: 'Admin Console', icon: ShieldCheck },
+    { to: '/events', label: 'Events', icon: CalendarDays },
+    { to: '/profile', label: 'Profile', icon: User },
+  ],
+  organizer: [
+    { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+    { to: '/events', label: 'Events', icon: CalendarDays },
+    { to: '/profile', label: 'Profile', icon: User },
+  ],
+  attendee: [
+    { to: '/customer', label: 'Dashboard', icon: LayoutDashboard, exactCustomerTab: 'overview' },
+    { to: '/events', label: 'Discover Events', icon: Compass },
+    { to: '/customer?tab=tickets', label: 'My Tickets', icon: Ticket, exactCustomerTab: 'tickets' },
+    { to: '/customer?tab=history', label: 'Booking History', icon: History, exactCustomerTab: 'history' },
+    { to: '/profile', label: 'Profile', icon: User },
+  ],
+};
 
-const navClass = ({ isActive }) =>
+const GUEST_NAV = [{ to: '/events', label: 'Events', icon: CalendarDays }];
+
+const getNavClass = (isActive) =>
   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
     isActive
       ? 'bg-blue-600/15 text-blue-400 border border-blue-500/30 shadow-sm'
@@ -65,10 +57,27 @@ const getInitials = (name) => {
     .join('');
 };
 
+const isNavItemActive = (item, location) => {
+  if (item.exactCustomerTab) {
+    if (location.pathname !== '/customer') return false;
+    const params = new URLSearchParams(location.search);
+    const activeTab = params.get('tab') || 'overview';
+    return activeTab === item.exactCustomerTab;
+  }
+
+  if (item.to === '/events') {
+    return location.pathname === '/events' || location.pathname.startsWith('/events/');
+  }
+
+  return location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
+};
+
 const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
+  const location = useLocation();
   const visibleItems = isAuthenticated
-    ? ALL_NAV_ITEMS.filter((item) => item.roles.includes(user?.role))
-    : ALL_NAV_ITEMS.filter((item) => item.to === '/events');
+    ? NAV_BY_ROLE[user?.role] || GUEST_NAV
+    : GUEST_NAV;
+  const showBackToLanding = !isAuthenticated || user?.role !== 'attendee';
 
   return (
     <div className="flex h-full flex-col justify-between p-4">
@@ -82,29 +91,35 @@ const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
         </p>
 
         <nav className="mt-2 space-y-1.5">
-          {visibleItems.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              onClick={onNavigate}
-              className={navClass}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{label}</span>
-            </NavLink>
-          ))}
+          {visibleItems.map((item) => {
+            const Icon = item.icon;
+            const active = isNavItemActive(item, location);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigate}
+                className={getNavClass(active)}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
       </div>
 
       <div className="space-y-3 border-t border-slate-800/80 pt-4">
-        <Link
-          to="/"
-          onClick={onNavigate}
-          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Landing</span>
-        </Link>
+        {showBackToLanding && (
+          <Link
+            to="/"
+            onClick={onNavigate}
+            className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800/60 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Landing</span>
+          </Link>
+        )}
 
         {isAuthenticated && user ? (
           <div className="rounded-xl border border-slate-800 bg-[#070B14] p-3">

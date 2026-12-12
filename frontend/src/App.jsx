@@ -16,6 +16,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const CustomerDashboardPage = lazy(() => import('./pages/CustomerDashboardPage'));
 const BookingDetailsPage = lazy(() => import('./pages/BookingDetailsPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const EventsPage = lazy(() => import('./pages/EventsPage'));
 const EventDetailsPage = lazy(() => import('./pages/EventDetailsPage'));
 const CreateEventPage = lazy(() => import('./pages/CreateEventPage'));
@@ -66,7 +67,7 @@ function App() {
               <Route
                 path="/dashboard"
                 element={
-                  <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+                  <ProtectedRoute allowedRoles={['organizer']}>
                     <DashboardPage />
                   </ProtectedRoute>
                 }
@@ -100,6 +101,14 @@ function App() {
                 element={
                   <ProtectedRoute allowedRoles={['admin']}>
                     <AdminDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'organizer', 'attendee']}>
+                    <ProfilePage />
                   </ProtectedRoute>
                 }
               />
