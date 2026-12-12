@@ -21,10 +21,14 @@ const KpiCard = ({ label, value, change, caption, icon: Icon }) => {
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-slate-800/70 pt-3 text-xs">
-        <span className="inline-flex items-center gap-1 font-medium text-emerald-400">
-          <ArrowUpRight className="h-3.5 w-3.5" />
-          {change}
-        </span>
+        {change ? (
+          <span className="inline-flex items-center gap-1 font-medium text-emerald-400">
+            <ArrowUpRight className="h-3.5 w-3.5" />
+            {change}
+          </span>
+        ) : (
+          <span className="text-slate-500">Live metric</span>
+        )}
         <span className="text-slate-400">{caption}</span>
       </div>
     </Card>

@@ -67,6 +67,8 @@ const bookingSchema = new mongoose.Schema(
 
 bookingSchema.index({ attendee: 1, createdAt: -1 });
 bookingSchema.index({ event: 1, status: 1 });
+bookingSchema.index({ status: 1, createdAt: -1 });
+bookingSchema.index({ event: 1, createdAt: -1 });
 
 const Booking = mongoose.model('Booking', bookingSchema);
 
