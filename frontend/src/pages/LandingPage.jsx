@@ -81,29 +81,6 @@ const LandingPage = () => {
             </Link>
           </div>
         </div>
-
-        {/* Hero Dashboard Preview Strip */}
-        <div className="mt-16 rounded-2xl border border-slate-800/90 bg-[#0B1120]/90 p-4 shadow-2xl shadow-blue-950/40 sm:p-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: 'Active Events', value: '24', sub: 'Across 8 venues' },
-              { label: 'Tickets Sold', value: '3,842', sub: '+18.2% this month' },
-              { label: 'Gross Revenue', value: '$184,920', sub: 'Real-time settlement' },
-              { label: 'Avg. Occupancy', value: '88.7%', sub: 'High-demand tiers' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-slate-800/80 bg-[#070B14]/80 p-4"
-              >
-                <p className="text-xs font-medium text-slate-400">{stat.label}</p>
-                <p className="mt-1.5 font-display text-2xl font-bold text-white">
-                  {stat.value}
-                </p>
-                <p className="mt-1 text-xs text-blue-400">{stat.sub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Features Grid */}

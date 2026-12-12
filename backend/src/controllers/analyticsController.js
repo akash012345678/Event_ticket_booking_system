@@ -436,131 +436,196 @@ export const getAdminOverview = asyncHandler(async (req, res) => {
   const now = new Date();
 
   const bookingMatch = createdAtMatch ? { createdAt: createdAtMatch } : {};
+  const userGrowthMatch = createdAtMatch ? { createdAt: createdAtMatch } : {};
 
-  const [userSummaryRows, eventSummaryRows, bookingFacetRows, topEventsRows] =
-    await Promise.all([
-      User.aggregate([
-        {
-          $group: {
-            _id: null,
-            totalUsers: { $sum: 1 },
-            totalOrganizers: {
-              $sum: { $cond: [{ $eq: ['$role', 'organizer'] }, 1, 0] },
-            },
-            totalAttendees: {
-              $sum: { $cond: [{ $eq: ['$role', 'attendee'] }, 1, 0] },
-            },
+  const [
+    userSummaryRows,
+    userGrowthRows,
+    eventSummaryRows,
+    bookingFacetRows,
+    topEventsRows,
+  ] = await Promise.all([
+    User.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalUsers: { $sum: 1 },
+          totalOrganizers: {
+            $sum: { $cond: [{ $eq: ['$role', 'organizer'] }, 1, 0] },
+          },
+          totalAttendees: {
+            $sum: { $cond: [{ $eq: ['$role', 'attendee'] }, 1, 0] },
           },
         },
-      ]),
-      Event.aggregate([
-        {
-          $group: {
-            _id: null,
-            totalEvents: { $sum: 1 },
-            upcomingEvents: {
-              $sum: { $cond: [{ $gt: ['$date', now] }, 1, 0] },
+      },
+    ]),
+    User.aggregate([
+      { $match: userGrowthMatch },
+      {
+        $group: {
+          _id: {
+            $dateToString: {
+              format: '%Y-%m-%d',
+              date: '$createdAt',
+              timezone: 'UTC',
             },
-            totalCapacity: { $sum: '$totalSeats' },
-            totalAvailableSeats: { $sum: '$availableSeats' },
           },
+          newUsers: { $sum: 1 },
         },
-      ]),
-      Booking.aggregate([
-        { $match: bookingMatch },
-        {
-          $facet: {
-            confirmedSummary: [
-              { $match: { status: 'confirmed' } },
-              {
-                $group: {
-                  _id: null,
-                  totalConfirmedBookings: { $sum: 1 },
-                  totalTicketsSold: { $sum: '$quantity' },
-                  totalRevenue: { $sum: '$totalAmount' },
-                },
+      },
+      { $sort: { _id: 1 } },
+      {
+        $project: {
+          _id: 0,
+          period: '$_id',
+          newUsers: 1,
+        },
+      },
+    ]),
+    Event.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalEvents: { $sum: 1 },
+          upcomingEvents: {
+            $sum: { $cond: [{ $gt: ['$date', now] }, 1, 0] },
+          },
+          totalCapacity: { $sum: '$totalSeats' },
+          totalAvailableSeats: { $sum: '$availableSeats' },
+        },
+      },
+    ]),
+    Booking.aggregate([
+      { $match: bookingMatch },
+      {
+        $facet: {
+          confirmedSummary: [
+            { $match: { status: 'confirmed' } },
+            {
+              $group: {
+                _id: null,
+                totalConfirmedBookings: { $sum: 1 },
+                totalTicketsSold: { $sum: '$quantity' },
+                totalRevenue: { $sum: '$totalAmount' },
               },
-            ],
-            statusBreakdown: [
-              {
-                $group: {
-                  _id: '$status',
-                  count: { $sum: 1 },
-                },
+            },
+          ],
+          statusBreakdown: [
+            {
+              $group: {
+                _id: '$status',
+                count: { $sum: 1 },
               },
-            ],
-            revenueTrends: [
-              { $match: { status: 'confirmed' } },
-              {
-                $group: {
-                  _id: {
-                    $dateToString: {
-                      format: '%Y-%m-%d',
-                      date: '$createdAt',
-                      timezone: 'UTC',
-                    },
+            },
+          ],
+          bookingTrends: [
+            {
+              $group: {
+                _id: {
+                  $dateToString: {
+                    format: '%Y-%m-%d',
+                    date: '$createdAt',
+                    timezone: 'UTC',
                   },
-                  revenue: { $sum: '$totalAmount' },
-                  ticketsSold: { $sum: '$quantity' },
-                  bookings: { $sum: 1 },
+                },
+                confirmedBookings: {
+                  $sum: { $cond: [{ $eq: ['$status', 'confirmed'] }, 1, 0] },
+                },
+                cancelledBookings: {
+                  $sum: { $cond: [{ $eq: ['$status', 'cancelled'] }, 1, 0] },
+                },
+                totalBookings: { $sum: 1 },
+                ticketsSold: {
+                  $sum: {
+                    $cond: [{ $eq: ['$status', 'confirmed'] }, '$quantity', 0],
+                  },
                 },
               },
-              { $sort: { _id: 1 } },
-              {
-                $project: {
-                  _id: 0,
-                  period: '$_id',
-                  revenue: { $round: ['$revenue', 2] },
-                  ticketsSold: 1,
-                  bookings: 1,
-                },
+            },
+            { $sort: { _id: 1 } },
+            {
+              $project: {
+                _id: 0,
+                period: '$_id',
+                confirmedBookings: 1,
+                cancelledBookings: 1,
+                totalBookings: 1,
+                ticketsSold: 1,
               },
-            ],
-            recentBookings: RECENT_BOOKINGS_PIPELINE,
-          },
-        },
-      ]),
-      Booking.aggregate([
-        {
-          $match: {
-            ...bookingMatch,
-            status: 'confirmed',
-          },
-        },
-        {
-          $group: {
-            _id: '$event',
-            confirmedBookings: { $sum: 1 },
-            ticketsSold: { $sum: '$quantity' },
-            revenue: { $sum: '$totalAmount' },
-          },
-        },
-        { $sort: { revenue: -1 } },
-        { $limit: 5 },
-        {
-          $lookup: {
-            from: 'events',
-            localField: '_id',
-            foreignField: '_id',
-            as: 'eventDoc',
-          },
-        },
-        {
-          $project: {
-            _id: 1,
-            name: {
-              $ifNull: [{ $arrayElemAt: ['$eventDoc.name', 0] }, 'Unknown Event'],
             },
-            totalCapacity: {
-              $ifNull: [{ $arrayElemAt: ['$eventDoc.totalSeats', 0] }, 0],
+          ],
+          revenueTrends: [
+            { $match: { status: 'confirmed' } },
+            {
+              $group: {
+                _id: {
+                  $dateToString: {
+                    format: '%Y-%m-%d',
+                    date: '$createdAt',
+                    timezone: 'UTC',
+                  },
+                },
+                revenue: { $sum: '$totalAmount' },
+                ticketsSold: { $sum: '$quantity' },
+                bookings: { $sum: 1 },
+              },
             },
-            confirmedBookings: 1,
-            ticketsSold: 1,
-            revenue: { $round: ['$revenue', 2] },
-          },
+            { $sort: { _id: 1 } },
+            {
+              $project: {
+                _id: 0,
+                period: '$_id',
+                revenue: { $round: ['$revenue', 2] },
+                ticketsSold: 1,
+                bookings: 1,
+              },
+            },
+          ],
+          recentBookings: RECENT_BOOKINGS_PIPELINE,
         },
-      ]),
-    ]);
+      },
+    ]),
+    Booking.aggregate([
+      {
+        $match: {
+          ...bookingMatch,
+          status: 'confirmed',
+        },
+      },
+      {
+        $group: {
+          _id: '$event',
+          confirmedBookings: { $sum: 1 },
+          ticketsSold: { $sum: '$quantity' },
+          revenue: { $sum: '$totalAmount' },
+        },
+      },
+      { $sort: { revenue: -1 } },
+      { $limit: 5 },
+      {
+        $lookup: {
+          from: 'events',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'eventDoc',
+        },
+      },
+      {
+        $project: {
+          _id: 1,
+          name: {
+            $ifNull: [{ $arrayElemAt: ['$eventDoc.name', 0] }, 'Unknown Event'],
+          },
+          totalCapacity: {
+            $ifNull: [{ $arrayElemAt: ['$eventDoc.totalSeats', 0] }, 0],
+          },
+          confirmedBookings: 1,
+          ticketsSold: 1,
+          revenue: { $round: ['$revenue', 2] },
+        },
+      },
+    ]),
+  ]);
 
   const userSummary = userSummaryRows[0] || {
     totalUsers: 0,
@@ -624,6 +689,8 @@ export const getAdminOverview = asyncHandler(async (req, res) => {
       overallCapacityUtilization,
     },
     statusDistribution,
+    userGrowth: userGrowthRows,
+    bookingTrends: facet.bookingTrends || [],
     revenueTrends: facet.revenueTrends || [],
     topEvents,
     recentBookings: facet.recentBookings || [],
