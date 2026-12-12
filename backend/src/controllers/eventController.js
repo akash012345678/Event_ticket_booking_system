@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import Booking from '../models/Booking.js';
 import Event from '../models/Event.js';
 import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -146,6 +147,17 @@ export const deleteEvent = asyncHandler(async (req, res) => {
   }
 
   ensureCanManageEvent(event, req.user);
+
+  const activeBooking = await Booking.exists({
+    event: event._id,
+    status: 'confirmed',
+  });
+  if (activeBooking) {
+    throw new ApiError(
+      409,
+      'Cannot delete an event with active bookings.'
+    );
+  }
 
   await Event.findByIdAndDelete(id);
 

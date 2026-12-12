@@ -17,6 +17,8 @@ export const errorHandler = (err, _req, res, _next) => {
       message = 'An account with this email already exists.';
     } else if (field === 'eventCode') {
       message = 'An event with this event code already exists.';
+    } else if (field === 'bookingReference') {
+      message = 'A booking with this reference already exists. Please try again.';
     } else {
       message = `A record with this ${field} already exists.`;
     }

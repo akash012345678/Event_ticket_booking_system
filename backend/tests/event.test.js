@@ -7,6 +7,7 @@ process.env.JWT_EXPIRES_IN = '1h';
 process.env.NODE_ENV = 'test';
 
 const { default: app } = await import('../src/app.js');
+const { default: Booking } = await import('../src/models/Booking.js');
 const { default: User } = await import('../src/models/User.js');
 const { default: Event, EVENT_CATEGORIES } = await import(
   '../src/models/Event.js'
@@ -78,6 +79,7 @@ const originalEventFindById = Event.findById;
 const originalEventCreate = Event.create;
 const originalEventCount = Event.countDocuments;
 const originalEventDelete = Event.findByIdAndDelete;
+const originalBookingExists = Booking.exists;
 
 const matchesFilter = (doc, filter = {}) => {
   if (filter.$or) {
@@ -251,6 +253,8 @@ before(async () => {
     return Promise.resolve(existed ? { _id: id } : null);
   };
 
+  Booking.exists = async () => null;
+
   await new Promise((resolve) => {
     server = app.listen(0, () => {
       baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -267,6 +271,7 @@ after(async () => {
   Event.create = originalEventCreate;
   Event.countDocuments = originalEventCount;
   Event.findByIdAndDelete = originalEventDelete;
+  Booking.exists = originalBookingExists;
   await new Promise((resolve) => server.close(resolve));
 });
 

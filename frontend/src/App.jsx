@@ -11,6 +11,7 @@ import EventDetailsPage from './pages/EventDetailsPage';
 import EventsPage from './pages/EventsPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
+import MyBookingsPage from './pages/MyBookingsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import RegistrationPage from './pages/RegistrationPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
@@ -52,6 +53,14 @@ function App() {
               element={
                 <ProtectedRoute allowedRoles={['organizer', 'admin']}>
                   <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/bookings"
+              element={
+                <ProtectedRoute allowedRoles={['attendee']}>
+                  <MyBookingsPage />
                 </ProtectedRoute>
               }
             />

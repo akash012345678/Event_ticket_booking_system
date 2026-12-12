@@ -7,6 +7,7 @@ import {
   LogOut,
   Menu,
   ShieldCheck,
+  Ticket,
   X,
 } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo';
@@ -26,6 +27,12 @@ const ALL_NAV_ITEMS = [
     label: 'Events',
     icon: CalendarDays,
     roles: ['attendee', 'organizer', 'admin'],
+  },
+  {
+    to: '/bookings',
+    label: 'My Bookings',
+    icon: Ticket,
+    roles: ['attendee'],
   },
   {
     to: '/admin',
