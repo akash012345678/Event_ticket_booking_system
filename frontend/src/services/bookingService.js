@@ -10,6 +10,11 @@ export const fetchMyBookings = async () => {
   return data;
 };
 
+export const fetchMyBookingSummary = async () => {
+  const { data } = await api.get('/bookings/summary');
+  return data;
+};
+
 export const fetchBookingById = async (id) => {
   const { data } = await api.get(`/bookings/${id}`);
   return data;

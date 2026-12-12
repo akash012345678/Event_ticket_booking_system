@@ -102,6 +102,75 @@ export const createBooking = asyncHandler(async (req, res) => {
   });
 });
 
+export const getMyBookingSummary = asyncHandler(async (req, res) => {
+  const bookings = await Booking.find({ attendee: req.user._id })
+    .populate('event', EVENT_POPULATE_FIELDS)
+    .sort({ createdAt: -1 })
+    .lean();
+
+  const now = Date.now();
+  let totalTicketsPurchased = 0;
+  let upcomingConfirmedBookings = 0;
+  let completedBookings = 0;
+  let cancelledBookings = 0;
+  let totalSpending = 0;
+  const upcomingEvents = [];
+
+  for (const booking of bookings) {
+    if (booking.status === 'cancelled') {
+      cancelledBookings += 1;
+      continue;
+    }
+
+    // Confirmed booking
+    totalTicketsPurchased += booking.quantity || 0;
+    totalSpending += booking.totalAmount || 0;
+
+    const eventDateMs = booking.event?.date
+      ? new Date(booking.event.date).getTime()
+      : null;
+
+    if (eventDateMs !== null && eventDateMs > now) {
+      upcomingConfirmedBookings += 1;
+      upcomingEvents.push({
+        bookingId: booking._id,
+        bookingReference: booking.bookingReference,
+        quantity: booking.quantity,
+        totalAmount: booking.totalAmount,
+        event: {
+          _id: booking.event._id,
+          eventCode: booking.event.eventCode,
+          name: booking.event.name,
+          date: booking.event.date,
+          venue: booking.event.venue,
+          category: booking.event.category,
+          imageUrl: booking.event.imageUrl || '',
+        },
+      });
+    } else {
+      completedBookings += 1;
+    }
+  }
+
+  upcomingEvents.sort(
+    (a, b) =>
+      new Date(a.event.date).getTime() - new Date(b.event.date).getTime()
+  );
+
+  res.status(200).json({
+    success: true,
+    summary: {
+      totalBookings: bookings.length,
+      totalTicketsPurchased,
+      upcomingConfirmedBookings,
+      completedBookings,
+      cancelledBookings,
+      totalSpending: Math.round(totalSpending * 100) / 100,
+    },
+    upcomingEvents: upcomingEvents.slice(0, 6),
+  });
+});
+
 export const getMyBookings = asyncHandler(async (req, res) => {
   const bookings = await Booking.find({ attendee: req.user._id })
     .sort({ createdAt: -1 })

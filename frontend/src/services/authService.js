@@ -15,6 +15,16 @@ export const fetchCurrentUser = async () => {
   return data;
 };
 
+export const updateProfile = async (payload) => {
+  const { data } = await api.patch('/auth/me', payload);
+  return data;
+};
+
+export const changePassword = async (payload) => {
+  const { data } = await api.patch('/auth/password', payload);
+  return data;
+};
+
 export const logoutUser = async () => {
   const { data } = await api.post('/auth/logout');
   return data;

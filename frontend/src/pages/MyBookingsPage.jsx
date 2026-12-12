@@ -187,16 +187,24 @@ const MyBookingsPage = () => {
                       </p>
                     </div>
 
-                    {isConfirmed && (
-                      <button
-                        type="button"
-                        onClick={() => setBookingToCancel(booking)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Link
+                        to={`/bookings/${booking._id}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#070B14] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-500/40 hover:text-white"
                       >
-                        <XCircle className="h-3.5 w-3.5" />
-                        <span>Cancel Booking</span>
-                      </button>
-                    )}
+                        <span>View Details</span>
+                      </Link>
+                      {isConfirmed && (
+                        <button
+                          type="button"
+                          onClick={() => setBookingToCancel(booking)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+                        >
+                          <XCircle className="h-3.5 w-3.5" />
+                          <span>Cancel Booking</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </Card>

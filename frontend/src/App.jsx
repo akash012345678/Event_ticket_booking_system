@@ -13,6 +13,8 @@ import RegistrationPage from './pages/RegistrationPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
 
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const CustomerDashboardPage = lazy(() => import('./pages/CustomerDashboardPage'));
+const BookingDetailsPage = lazy(() => import('./pages/BookingDetailsPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const EventsPage = lazy(() => import('./pages/EventsPage'));
 const EventDetailsPage = lazy(() => import('./pages/EventDetailsPage'));
@@ -70,10 +72,26 @@ function App() {
                 }
               />
               <Route
+                path="/customer"
+                element={
+                  <ProtectedRoute allowedRoles={['attendee']}>
+                    <CustomerDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/bookings"
                 element={
                   <ProtectedRoute allowedRoles={['attendee']}>
                     <MyBookingsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/bookings/:id"
+                element={
+                  <ProtectedRoute allowedRoles={['attendee', 'admin']}>
+                    <BookingDetailsPage />
                   </ProtectedRoute>
                 }
               />

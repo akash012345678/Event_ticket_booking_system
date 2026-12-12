@@ -23,6 +23,12 @@ const ALL_NAV_ITEMS = [
     roles: ['organizer', 'admin'],
   },
   {
+    to: '/customer',
+    label: 'Dashboard',
+    icon: LayoutDashboard,
+    roles: ['attendee'],
+  },
+  {
     to: '/events',
     label: 'Events',
     icon: CalendarDays,

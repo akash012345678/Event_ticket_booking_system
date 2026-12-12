@@ -6,7 +6,7 @@ export const getDefaultRouteForRole = (role) => {
       return '/dashboard';
     case 'attendee':
     default:
-      return '/events';
+      return '/customer';
   }
 };
 
