@@ -13,7 +13,13 @@ export const errorHandler = (err, _req, res, _next) => {
   if (err.code === 11000) {
     statusCode = 409;
     const field = Object.keys(err.keyValue || {})[0] || 'field';
-    message = `An account with this ${field} already exists.`;
+    if (field === 'email') {
+      message = 'An account with this email already exists.';
+    } else if (field === 'eventCode') {
+      message = 'An event with this event code already exists.';
+    } else {
+      message = `A record with this ${field} already exists.`;
+    }
   } else if (err.name === 'ValidationError') {
     statusCode = 400;
     const messages = Object.values(err.errors || {}).map((e) => e.message);

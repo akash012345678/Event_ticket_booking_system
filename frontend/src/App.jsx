@@ -4,7 +4,10 @@ import { AuthProvider } from './context/AuthContext';
 import DashboardLayout from './layouts/DashboardLayout';
 import PublicLayout from './layouts/PublicLayout';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import CreateEventPage from './pages/CreateEventPage';
 import DashboardPage from './pages/DashboardPage';
+import EditEventPage from './pages/EditEventPage';
+import EventDetailsPage from './pages/EventDetailsPage';
 import EventsPage from './pages/EventsPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -27,6 +30,23 @@ function App() {
 
           <Route element={<DashboardLayout />}>
             <Route path="/events" element={<EventsPage />} />
+            <Route
+              path="/events/new"
+              element={
+                <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+                  <CreateEventPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/events/:id" element={<EventDetailsPage />} />
+            <Route
+              path="/events/:id/edit"
+              element={
+                <ProtectedRoute allowedRoles={['organizer', 'admin']}>
+                  <EditEventPage />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/dashboard"
               element={

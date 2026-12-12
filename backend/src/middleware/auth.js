@@ -49,6 +49,25 @@ export const authenticate = asyncHandler(async (req, _res, next) => {
   next();
 });
 
+export const optionalAuthenticate = asyncHandler(async (req, _res, next) => {
+  const token = extractToken(req);
+  if (!token) {
+    return next();
+  }
+
+  try {
+    const decoded = verifyAuthToken(token);
+    const user = await User.findById(decoded.sub);
+    if (user && user.isActive) {
+      req.user = user;
+    }
+  } catch {
+    // Ignore invalid/expired token on optional auth routes
+  }
+
+  return next();
+});
+
 export const authorize = (...allowedRoles) => (req, _res, next) => {
   if (!req.user) {
     return next(new ApiError(401, 'Authentication required.'));

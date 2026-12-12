@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -8,10 +9,12 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  AlertCircle,
   CalendarDays,
   DollarSign,
   Info,
   MapPin,
+  Plus,
   Ticket,
   Users,
 } from 'lucide-react';
@@ -20,13 +23,16 @@ import Badge from '../components/Badge';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import KpiCard from '../components/KpiCard';
+import LoadingSkeleton from '../components/LoadingSkeleton';
+import { fetchEvents } from '../services/eventService';
+import { getApiErrorMessage } from '../utils/authRedirects';
+import { formatEventDate } from '../utils/eventConstants';
 import { calculateOccupancy, formatCurrency, formatNumber } from '../utils/formatters';
 import {
   BOOKING_TRENDS,
   CAPACITY_OVERVIEW,
   DASHBOARD_KPIS,
   RECENT_BOOKINGS,
-  UPCOMING_EVENTS,
 } from '../utils/placeholderData';
 
 const KPI_ICONS = {
@@ -54,6 +60,32 @@ const CustomChartTooltip = ({ active, payload, label }) => {
 };
 
 const DashboardPage = () => {
+  const [myEvents, setMyEvents] = useState([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
+  const [eventsError, setEventsError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    const loadMyEvents = async () => {
+      setEventsLoading(true);
+      setEventsError('');
+      try {
+        const data = await fetchEvents({ mine: 'true', limit: 5 });
+        if (active) setMyEvents(data.events || []);
+      } catch (err) {
+        if (active) {
+          setEventsError(getApiErrorMessage(err, 'Unable to load your events.'));
+        }
+      } finally {
+        if (active) setEventsLoading(false);
+      }
+    };
+    loadMyEvents();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       {/* Header + Sample Data Notice */}
@@ -65,22 +97,30 @@ const DashboardPage = () => {
             </h1>
             <Badge variant="sample">
               <Info className="h-3 w-3" />
-              Sample Preview Data
+              Analytics: Sample Preview
             </Badge>
           </div>
           <p className="mt-1 text-sm text-slate-400">
-            Monitor event performance, seat capacity, and recent ticket bookings.
+            Manage your published events and monitor venue performance.
           </p>
         </div>
 
-        <Link to="/events">
-          <Button variant="primary" size="md">
-            View All Events
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <Link to="/events">
+            <Button variant="secondary" size="md">
+              Browse Events
+            </Button>
+          </Link>
+          <Link to="/events/new">
+            <Button variant="primary" size="md">
+              <Plus className="h-4 w-4" />
+              <span>Create Event</span>
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      {/* KPIs */}
+      {/* KPIs (Sample Preview) */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {DASHBOARD_KPIS.map((kpi) => (
           <KpiCard
@@ -96,7 +136,6 @@ const DashboardPage = () => {
 
       {/* Charts & Capacity Row */}
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Booking Trends Chart */}
         <Card className="p-5 lg:col-span-2">
           <div className="mb-5 flex items-center justify-between">
             <div>
@@ -104,7 +143,7 @@ const DashboardPage = () => {
                 Booking Trends
               </h2>
               <p className="text-xs text-slate-400">
-                Monthly ticket volume across active events
+                Monthly ticket volume (sample preview)
               </p>
             </div>
             <span className="rounded-lg border border-slate-800 bg-[#070B14] px-2.5 py-1 text-xs text-slate-300">
@@ -156,14 +195,13 @@ const DashboardPage = () => {
           </div>
         </Card>
 
-        {/* Event Capacity Overview */}
         <Card className="p-5">
           <div className="mb-5">
             <h2 className="font-display text-base font-semibold text-white">
               Event Capacity Overview
             </h2>
             <p className="text-xs text-slate-400">
-              Seat utilization for top upcoming events
+              Seat utilization (sample preview)
             </p>
           </div>
 
@@ -191,9 +229,8 @@ const DashboardPage = () => {
         </Card>
       </section>
 
-      {/* Recent Bookings & Upcoming Events */}
+      {/* Recent Bookings & Live Organizer Events */}
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        {/* Recent Bookings Table */}
         <Card className="overflow-hidden xl:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-800/80 px-5 py-4">
             <div>
@@ -246,49 +283,78 @@ const DashboardPage = () => {
           </div>
         </Card>
 
-        {/* Upcoming Events Section */}
+        {/* Live Organizer Events from API */}
         <Card className="p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="font-display text-base font-semibold text-white">
-                Upcoming Events
+                Your Events
               </h2>
-              <p className="text-xs text-slate-400">Next scheduled sessions</p>
+              <p className="text-xs text-slate-400">Live from backend API</p>
             </div>
             <Link
-              to="/events"
+              to="/events/new"
               className="text-xs font-medium text-blue-400 hover:text-blue-300"
             >
-              See all
+              + New
             </Link>
           </div>
 
-          <div className="space-y-3.5">
-            {UPCOMING_EVENTS.slice(0, 4).map((evt) => {
-              const pct = calculateOccupancy(evt.booked, evt.capacity);
-              return (
-                <div
-                  key={evt.id}
-                  className="rounded-xl border border-slate-800/80 bg-[#070B14]/70 p-3.5 transition-colors hover:border-blue-500/30"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-white">{evt.title}</h3>
-                    <span className="shrink-0 text-xs font-semibold text-blue-400">
-                      {formatCurrency(evt.price)}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-slate-400">{evt.date}</p>
-                  <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
-                    <span className="inline-flex items-center gap-1 truncate">
-                      <MapPin className="h-3.5 w-3.5 text-slate-500" />
-                      {evt.venue}
-                    </span>
-                    <span className="shrink-0 font-medium text-slate-300">{pct}% full</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          {eventsLoading ? (
+            <LoadingSkeleton rows={3} />
+          ) : eventsError ? (
+            <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <span>{eventsError}</span>
+            </div>
+          ) : myEvents.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-slate-700/80 bg-[#070B14]/70 p-6 text-center">
+              <CalendarDays className="mx-auto h-7 w-7 text-slate-500" />
+              <p className="mt-2 text-xs text-slate-400">
+                You haven&apos;t created any events yet.
+              </p>
+              <Link to="/events/new">
+                <Button variant="secondary" size="sm" className="mt-3">
+                  Create First Event
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-3.5">
+              {myEvents.map((evt) => {
+                const booked = Math.max(0, evt.totalSeats - evt.availableSeats);
+                const pct = calculateOccupancy(booked, evt.totalSeats);
+                return (
+                  <Link
+                    key={evt._id}
+                    to={`/events/${evt._id}`}
+                    className="block rounded-xl border border-slate-800/80 bg-[#070B14]/70 p-3.5 transition-colors hover:border-blue-500/30"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-sm font-semibold text-white">{evt.name}</h3>
+                      <span className="shrink-0 text-xs font-semibold text-blue-400">
+                        {evt.ticketPrice === 0
+                          ? 'Free'
+                          : formatCurrency(evt.ticketPrice)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-400">
+                      {formatEventDate(evt.date)}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
+                      <span className="inline-flex items-center gap-1 truncate">
+                        <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                        {evt.venue}
+                      </span>
+                      <span className="shrink-0 font-medium text-slate-300">
+                        {pct}% filled
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </Card>
       </section>
     </div>
