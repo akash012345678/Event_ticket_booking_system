@@ -95,6 +95,12 @@ const matchesFilter = (doc, filter = {}) => {
       if (val.$lte && docTime > new Date(val.$lte).getTime()) return false;
       continue;
     }
+    if (key === 'ticketPrice' && typeof val === 'object' && val !== null) {
+      const price = Number(doc.ticketPrice);
+      if (val.$gte !== undefined && price < val.$gte) return false;
+      if (val.$lte !== undefined && price > val.$lte) return false;
+      continue;
+    }
     if (key === 'createdBy') {
       if (String(doc.createdBy) !== String(val)) return false;
       continue;
@@ -552,5 +558,66 @@ describe('Event HTTP APIs & RBAC', () => {
 
     const afterDel = await fetch(`${baseUrl}/api/events/${id}`);
     assert.equal(afterDel.status, 404);
+  });
+
+  it('supports minPrice and maxPrice filtering and rejects invalid price ranges', async () => {
+    const org = USERS.get(ORG1_ID.toString());
+
+    await fetch(`${baseUrl}/api/events`, {
+      method: 'POST',
+      headers: authHeader(org),
+      body: JSON.stringify(
+        sampleEventPayload({ eventCode: 'VF-PRICE-FREE', name: 'Free Meetup', ticketPrice: 0 })
+      ),
+    });
+    await fetch(`${baseUrl}/api/events`, {
+      method: 'POST',
+      headers: authHeader(org),
+      body: JSON.stringify(
+        sampleEventPayload({ eventCode: 'VF-PRICE-MID', name: 'Mid Concert', ticketPrice: 100 })
+      ),
+    });
+    await fetch(`${baseUrl}/api/events`, {
+      method: 'POST',
+      headers: authHeader(org),
+      body: JSON.stringify(
+        sampleEventPayload({ eventCode: 'VF-PRICE-HIGH', name: 'VIP Gala', ticketPrice: 300 })
+      ),
+    });
+
+    // minPrice only
+    const minRes = await fetch(`${baseUrl}/api/events?minPrice=100`);
+    assert.equal(minRes.status, 200);
+    const minBody = await minRes.json();
+    assert.equal(minBody.events.length, 2);
+
+    // maxPrice only
+    const maxRes = await fetch(`${baseUrl}/api/events?maxPrice=100`);
+    assert.equal(maxRes.status, 200);
+    const maxBody = await maxRes.json();
+    assert.equal(maxBody.events.length, 2);
+
+    // minPrice and maxPrice together
+    const rangeRes = await fetch(`${baseUrl}/api/events?minPrice=50&maxPrice=200`);
+    assert.equal(rangeRes.status, 200);
+    const rangeBody = await rangeRes.json();
+    assert.equal(rangeBody.events.length, 1);
+    assert.equal(rangeBody.events[0].eventCode, 'VF-PRICE-MID');
+
+    // No matching price range
+    const emptyRes = await fetch(`${baseUrl}/api/events?minPrice=500&maxPrice=1000`);
+    assert.equal(emptyRes.status, 200);
+    const emptyBody = await emptyRes.json();
+    assert.equal(emptyBody.events.length, 0);
+
+    // Negative price rejected
+    const negMin = await fetch(`${baseUrl}/api/events?minPrice=-10`);
+    assert.equal(negMin.status, 400);
+    const negMax = await fetch(`${baseUrl}/api/events?maxPrice=-1`);
+    assert.equal(negMax.status, 400);
+
+    // minPrice > maxPrice rejected
+    const badRange = await fetch(`${baseUrl}/api/events?minPrice=200&maxPrice=100`);
+    assert.equal(badRange.status, 400);
   });
 });

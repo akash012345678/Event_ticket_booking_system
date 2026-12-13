@@ -403,6 +403,39 @@ describe('Milestone 4: Transactional Booking Engine (Real MongoDB Atlas)', () =>
     assert.equal((await Event.findById(event._id)).availableSeats, 10);
   });
 
+  it('rejects cancelling a booking after the event has already started without restoring seats', async () => {
+    const pastEvent = await createEventDoc({
+      date: new Date(Date.now() - 60 * 60 * 1000),
+      totalSeats: 10,
+      availableSeats: 7,
+    });
+
+    const booking = await Booking.create({
+      bookingReference: 'VF-PAST-CANCEL1',
+      event: pastEvent._id,
+      attendee: attendeeOne._id,
+      quantity: 3,
+      totalAmount: 450,
+      status: 'confirmed',
+    });
+
+    const cancelRes = await fetch(`${baseUrl}/api/bookings/${booking._id}/cancel`, {
+      method: 'POST',
+      headers: authHeaders(attendeeOne),
+    });
+
+    assert.equal(cancelRes.status, 400);
+    const body = await cancelRes.json();
+    assert.match(body.message, /already started/i);
+
+    const unchangedBooking = await Booking.findById(booking._id);
+    assert.equal(unchangedBooking.status, 'confirmed');
+    assert.equal(unchangedBooking.cancelledAt, null);
+
+    const unchangedEvent = await Event.findById(pastEvent._id);
+    assert.equal(unchangedEvent.availableSeats, 7);
+  });
+
   it('prevents deleting an event with active bookings and allows deletion once cancelled', async () => {
     const event = await createEventDoc({ totalSeats: 10, availableSeats: 10 });
 

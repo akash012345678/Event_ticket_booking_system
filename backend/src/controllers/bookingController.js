@@ -219,6 +219,18 @@ export const cancelBooking = asyncHandler(async (req, res) => {
 
       ensureCanAccessBooking(existing, req.user);
 
+      if (existing.status === 'cancelled') {
+        throw new ApiError(409, 'Booking is already cancelled.');
+      }
+
+      const event = await Event.findById(existing.event).session(session);
+      if (event && new Date(event.date).getTime() <= Date.now()) {
+        throw new ApiError(
+          400,
+          'Cannot cancel a booking for an event that has already started.'
+        );
+      }
+
       const cancelled = await Booking.findOneAndUpdate(
         { _id: existing._id, status: 'confirmed' },
         { $set: { status: 'cancelled', cancelledAt: new Date() } },

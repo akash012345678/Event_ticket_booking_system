@@ -278,6 +278,40 @@ export const buildEventFilter = (query = {}, currentUser = null) => {
     }
   }
 
+  if (query.minPrice !== undefined || query.maxPrice !== undefined) {
+    const hasMin =
+      query.minPrice !== undefined && String(query.minPrice).trim() !== '';
+    const hasMax =
+      query.maxPrice !== undefined && String(query.maxPrice).trim() !== '';
+
+    let minPrice;
+    let maxPrice;
+
+    if (hasMin) {
+      minPrice = Number(query.minPrice);
+      if (!Number.isFinite(minPrice) || minPrice < 0) {
+        throw new ApiError(400, 'minPrice must be a non-negative number.');
+      }
+    }
+
+    if (hasMax) {
+      maxPrice = Number(query.maxPrice);
+      if (!Number.isFinite(maxPrice) || maxPrice < 0) {
+        throw new ApiError(400, 'maxPrice must be a non-negative number.');
+      }
+    }
+
+    if (hasMin && hasMax && minPrice > maxPrice) {
+      throw new ApiError(400, 'minPrice cannot be greater than maxPrice.');
+    }
+
+    if (hasMin || hasMax) {
+      filter.ticketPrice = {};
+      if (hasMin) filter.ticketPrice.$gte = minPrice;
+      if (hasMax) filter.ticketPrice.$lte = maxPrice;
+    }
+  }
+
   if (query.mine === 'true') {
     if (!currentUser) {
       throw new ApiError(401, 'Authentication required to filter your events.');
