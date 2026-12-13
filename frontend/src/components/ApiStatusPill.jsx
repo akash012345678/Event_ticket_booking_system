@@ -2,27 +2,27 @@ import { useHealthCheck } from '../hooks/useHealthCheck';
 
 const STATUS_CONFIG = {
   online: {
-    dot: 'bg-emerald-500',
-    text: 'text-emerald-700',
-    border: 'border-emerald-200 bg-emerald-50',
+    dot: 'bg-[#1DCBBD]',
+    text: 'text-[#1DCBBD]',
+    border: 'border-[#289075]/50 bg-[#135A49]/40',
     label: 'API Live',
   },
   degraded: {
-    dot: 'bg-amber-500',
-    text: 'text-amber-700',
-    border: 'border-amber-200 bg-amber-50',
+    dot: 'bg-[#E8CFA6]',
+    text: 'text-[#E8CFA6]',
+    border: 'border-[#95856D]/50 bg-[#6A513A]/40',
     label: 'API Degraded',
   },
   offline: {
-    dot: 'bg-rose-500',
-    text: 'text-rose-700',
-    border: 'border-rose-200 bg-rose-50',
+    dot: 'bg-[#E6A39B]',
+    text: 'text-[#E6A39B]',
+    border: 'border-[#95856D]/50 bg-[#442A19]',
     label: 'API Offline',
   },
   checking: {
-    dot: 'bg-[#FF4B32] animate-pulse',
-    text: 'text-[#777777]',
-    border: 'border-[#DADADA] bg-[#FFFFFF]',
+    dot: 'bg-[#1DCBBD] animate-pulse',
+    text: 'text-[#95856D]',
+    border: 'border-[#95856D]/35 bg-[#442A19]',
     label: 'Connecting...',
   },
 };

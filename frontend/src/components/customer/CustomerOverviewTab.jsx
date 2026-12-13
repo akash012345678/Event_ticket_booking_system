@@ -24,7 +24,7 @@ const CustomerOverviewTab = ({ summary, upcomingEvents = [], loading = false }) 
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-32 animate-pulse rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-5"
+              className="h-32 animate-pulse rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-5"
             />
           ))}
         </div>
@@ -88,10 +88,10 @@ const CustomerOverviewTab = ({ summary, upcomingEvents = [], loading = false }) 
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#101113]">
+            <h2 className="font-display text-lg font-semibold text-[#D6D8D0]">
               Upcoming Booked Events
             </h2>
-            <p className="text-xs text-[#777777]">
+            <p className="text-xs text-[#95856D]">
               Your next confirmed event reservations
             </p>
           </div>
@@ -121,38 +121,38 @@ const CustomerOverviewTab = ({ summary, upcomingEvents = [], loading = false }) 
               <Card key={item.bookingId} hover className="flex flex-col justify-between p-5">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1 font-mono text-[11px] font-medium text-[#E54029]">
+                    <span className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1DCBBD]">
                       {item.bookingReference}
                     </span>
                     <Badge variant="confirmed">Confirmed</Badge>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-base font-semibold text-[#101113]">
+                    <h3 className="font-display text-base font-semibold text-[#D6D8D0]">
                       {item.event.name}
                     </h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#777777]">
-                      <CalendarDays className="h-3.5 w-3.5 text-[#FF4B32]" />
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#95856D]">
+                      <CalendarDays className="h-3.5 w-3.5 text-[#1DCBBD]" />
                       <span>{formatEventDate(item.event.date)}</span>
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#777777]">
-                      <MapPin className="h-3.5 w-3.5 text-[#FF4B32]" />
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#95856D]">
+                      <MapPin className="h-3.5 w-3.5 text-[#1DCBBD]" />
                       <span>{item.event.venue}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#DADADA] pt-3 text-xs">
-                  <span className="text-[#3F4145]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#95856D]/25 pt-3 text-xs">
+                  <span className="text-[#D6D8D0]/85">
                     {formatNumber(item.quantity)}{' '}
                     {item.quantity === 1 ? 'ticket' : 'tickets'} ·{' '}
-                    <strong className="text-[#101113]">
+                    <strong className="text-[#D6D8D0]">
                       {formatCurrency(item.totalAmount)}
                     </strong>
                   </span>
                   <Link
                     to={`/bookings/${item.bookingId}`}
-                    className="font-medium text-[#FF4B32] hover:text-[#E54029]"
+                    className="font-medium text-[#1DCBBD] hover:text-[#1DCBBD]"
                   >
                     Details →
                   </Link>

@@ -14,7 +14,7 @@ const ProfilePage = () => {
           </h1>
           {user?.role && <Badge variant="published">{user.role}</Badge>}
         </div>
-        <p className="mt-1 text-sm text-[#777777]">
+        <p className="mt-1 text-sm text-[#95856D]">
           View your account details, update profile information, or change your password.
         </p>
       </div>

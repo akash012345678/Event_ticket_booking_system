@@ -71,10 +71,10 @@ const MyBookingsPage = () => {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#101113]">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#D6D8D0]">
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-[#777777]">
+          <p className="mt-1 text-sm text-[#95856D]">
             View your ticket confirmations, booking references, and manage cancellations.
           </p>
         </div>
@@ -90,9 +90,9 @@ const MyBookingsPage = () => {
       {successMessage && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3.5 text-sm text-[#D6D8D0]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -100,9 +100,9 @@ const MyBookingsPage = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3.5 text-sm text-[#E6A39B]"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
           <span>{error}</span>
         </div>
       )}
@@ -135,7 +135,7 @@ const MyBookingsPage = () => {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1 font-mono text-xs font-medium text-[#E54029]">
+                      <span className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-2.5 py-1 font-mono text-xs font-medium text-[#1DCBBD]">
                         {booking.bookingReference}
                       </span>
                       <Badge variant={isConfirmed ? 'confirmed' : 'cancelled'}>
@@ -147,40 +147,40 @@ const MyBookingsPage = () => {
                       {event._id ? (
                         <Link
                           to={`/events/${event._id}`}
-                          className="font-display text-lg font-semibold text-[#101113] hover:text-[#FF4B32] transition-colors"
+                          className="font-display text-lg font-semibold text-[#D6D8D0] hover:text-[#1DCBBD] transition-colors"
                         >
                           {event.name || 'Untitled Event'}
                         </Link>
                       ) : (
-                        <h2 className="font-display text-lg font-semibold text-[#101113]">
+                        <h2 className="font-display text-lg font-semibold text-[#D6D8D0]">
                           Event Unavailable
                         </h2>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#777777]">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#95856D]">
                       {event.date && (
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarDays className="h-3.5 w-3.5 text-[#FF4B32]" />
+                          <CalendarDays className="h-3.5 w-3.5 text-[#1DCBBD]" />
                           <span>{formatEventDate(event.date)}</span>
                         </span>
                       )}
                       {event.venue && (
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-[#FF4B32]" />
+                          <MapPin className="h-3.5 w-3.5 text-[#1DCBBD]" />
                           <span>{event.venue}</span>
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-[#DADADA] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                  <div className="flex flex-row items-center justify-between gap-4 border-t border-[#95856D]/25 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                     <div className="text-left sm:text-right">
-                      <p className="text-xs text-[#777777]">
+                      <p className="text-xs text-[#95856D]">
                         {formatNumber(booking.quantity)}{' '}
                         {booking.quantity === 1 ? 'ticket' : 'tickets'}
                       </p>
-                      <p className="font-display text-xl font-bold text-[#101113]">
+                      <p className="font-display text-xl font-bold text-[#D6D8D0]">
                         {booking.totalAmount === 0
                           ? 'Free'
                           : formatCurrency(booking.totalAmount)}
@@ -190,7 +190,7 @@ const MyBookingsPage = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={`/bookings/${booking._id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-1.5 text-xs font-medium text-[#101113] transition hover:border-[#FF4B32]/45 hover:text-[#101113]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3 py-1.5 text-xs font-medium text-[#D6D8D0] transition hover:border-[#289075]/70 hover:text-[#D6D8D0]"
                       >
                         <span>View Details</span>
                       </Link>
@@ -198,7 +198,7 @@ const MyBookingsPage = () => {
                         <button
                           type="button"
                           onClick={() => setBookingToCancel(booking)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#95856D]/45 bg-[#442A19] px-3 py-1.5 text-xs font-medium text-[#E6A39B] transition hover:bg-[#6A513A]/70 cursor-pointer"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           <span>Cancel Booking</span>

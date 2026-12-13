@@ -9,22 +9,22 @@ const UnauthorizedPage = () => {
   const homeTarget = isAuthenticated ? getDefaultRouteForRole(user?.role) : '/';
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#F3F3F1] px-4 text-center">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#25130A] px-4 text-center">
       <div
-        className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-rose-600/10 blur-[110px]"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#6A513A]/20 blur-[110px]"
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-md">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-600">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#95856D]/45 bg-[#442A19] text-[#E6A39B]">
           <ShieldAlert className="h-7 w-7" />
         </div>
-        <p className="font-display text-5xl font-extrabold tracking-tight text-rose-600">
+        <p className="font-display text-5xl font-extrabold tracking-tight text-[#E6A39B]">
           403
         </p>
-        <h1 className="mt-3 font-display text-2xl font-bold text-[#101113]">
+        <h1 className="mt-3 font-display text-2xl font-bold text-[#D6D8D0]">
           Access denied
         </h1>
-        <p className="mt-2 text-sm text-[#777777]">
+        <p className="mt-2 text-sm text-[#95856D]">
           {user
             ? `Your current role (${user.role}) does not have permission to view this page.`
             : 'You do not have permission to access this resource.'}

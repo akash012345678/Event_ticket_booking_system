@@ -85,14 +85,14 @@ const CustomerProfileTab = () => {
       <Card className="p-6 space-y-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF4B32]/30 bg-[#FF4B32]/10 text-[#FF4B32]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#289075]/55 bg-[#135A49]/45 text-[#1DCBBD]">
               <User className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#101113]">
+              <h2 className="font-display text-lg font-semibold text-[#D6D8D0]">
                 Profile Information
               </h2>
-              <p className="text-xs text-[#777777]">
+              <p className="text-xs text-[#95856D]">
                 Manage your account display details
               </p>
             </div>
@@ -103,14 +103,14 @@ const CustomerProfileTab = () => {
         </div>
 
         {profileSuccess && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3 text-xs text-[#D6D8D0]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
             <span>{profileSuccess}</span>
           </div>
         )}
         {profileError && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3 text-xs text-[#E6A39B]">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
             <span>{profileError}</span>
           </div>
         )}
@@ -119,7 +119,7 @@ const CustomerProfileTab = () => {
           <div>
             <label
               htmlFor="profile-email"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               Email Address
             </label>
@@ -128,14 +128,14 @@ const CustomerProfileTab = () => {
               type="email"
               value={user?.email || ''}
               disabled
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#777777] cursor-not-allowed"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#95856D] cursor-not-allowed"
             />
           </div>
 
           <div>
             <label
               htmlFor="profile-name"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               Full Name
             </label>
@@ -145,14 +145,14 @@ const CustomerProfileTab = () => {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="profile-org"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               Organization (Optional)
             </label>
@@ -162,7 +162,7 @@ const CustomerProfileTab = () => {
               value={organization}
               onChange={(e) => setOrganization(e.target.value)}
               placeholder="Your company or group"
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#101113] placeholder-[#777777] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#D6D8D0] placeholder-[#95856D]/70 focus:border-[#1DCBBD] focus:outline-none"
             />
           </div>
 
@@ -174,28 +174,28 @@ const CustomerProfileTab = () => {
 
       <Card className="p-6 space-y-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF4B32]/30 bg-[#FF4B32]/10 text-[#FF4B32]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#289075]/55 bg-[#135A49]/45 text-[#1DCBBD]">
             <Lock className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-display text-lg font-semibold text-[#101113]">
+            <h2 className="font-display text-lg font-semibold text-[#D6D8D0]">
               Change Password
             </h2>
-            <p className="text-xs text-[#777777]">
+            <p className="text-xs text-[#95856D]">
               Use a strong password with at least 8 characters
             </p>
           </div>
         </div>
 
         {pwSuccess && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3 text-xs text-[#D6D8D0]">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
             <span>{pwSuccess}</span>
           </div>
         )}
         {pwError && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3 text-xs text-[#E6A39B]">
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
             <span>{pwError}</span>
           </div>
         )}
@@ -204,7 +204,7 @@ const CustomerProfileTab = () => {
           <div>
             <label
               htmlFor="current-password"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               Current Password
             </label>
@@ -214,14 +214,14 @@ const CustomerProfileTab = () => {
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="new-password"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               New Password
             </label>
@@ -232,14 +232,14 @@ const CustomerProfileTab = () => {
               minLength={8}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="confirm-password"
-              className="block text-xs font-medium text-[#777777]"
+              className="block text-xs font-medium text-[#95856D]"
             >
               Confirm New Password
             </label>
@@ -250,7 +250,7 @@ const CustomerProfileTab = () => {
               minLength={8}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
             />
           </div>
 

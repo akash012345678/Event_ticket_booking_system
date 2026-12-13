@@ -120,9 +120,9 @@ const AdminUsersTab = () => {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-4 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-4 md:grid-cols-4">
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#95856D]" />
           <input
             type="text"
             value={search}
@@ -131,7 +131,7 @@ const AdminUsersTab = () => {
               setPage(1);
             }}
             placeholder="Search by name or email..."
-            className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2 pl-9 pr-3 text-sm text-[#101113] placeholder-[#777777] focus:border-[#FF4B32] focus:outline-none"
+            className="w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] py-2 pl-9 pr-3 text-sm text-[#D6D8D0] placeholder-[#95856D]/70 focus:border-[#1DCBBD] focus:outline-none"
           />
         </div>
 
@@ -141,7 +141,7 @@ const AdminUsersTab = () => {
             setRoleFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-2 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+          className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3 py-2 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
         >
           <option value="">All Roles</option>
           <option value="admin">Admin</option>
@@ -155,7 +155,7 @@ const AdminUsersTab = () => {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-2 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+          className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3 py-2 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
         >
           <option value="">All Statuses</option>
           <option value="active">Active</option>
@@ -166,9 +166,9 @@ const AdminUsersTab = () => {
       {feedback && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3.5 text-sm text-[#D6D8D0]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -176,9 +176,9 @@ const AdminUsersTab = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3.5 text-sm text-[#E6A39B]"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
           <span>{error}</span>
         </div>
       )}
@@ -200,7 +200,7 @@ const AdminUsersTab = () => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#DADADA] bg-[#F3F3F1] text-xs uppercase tracking-wider text-[#777777]">
+                <thead className="border-b border-[#95856D]/25 bg-[#25130A] text-xs uppercase tracking-wider text-[#95856D]">
                   <tr>
                     <th className="px-5 py-3 font-medium">User</th>
                     <th className="px-4 py-3 font-medium">Role</th>
@@ -209,7 +209,7 @@ const AdminUsersTab = () => {
                     <th className="px-5 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DADADA]">
+                <tbody className="divide-y divide-[#95856D]/20">
                   {users.map((u) => {
                     const isSelf = currentAdmin?._id === u._id;
                     return (
@@ -218,15 +218,15 @@ const AdminUsersTab = () => {
                         className="transition-colors hover:bg-white/[0.03]"
                       >
                         <td className="px-5 py-3.5">
-                          <p className="font-medium text-[#101113]">
+                          <p className="font-medium text-[#D6D8D0]">
                             {u.name}
                             {isSelf && (
-                              <span className="ml-2 text-[11px] font-normal text-[#FF4B32]">
+                              <span className="ml-2 text-[11px] font-normal text-[#1DCBBD]">
                                 (You)
                               </span>
                             )}
                           </p>
-                          <p className="text-xs text-[#777777]">{u.email}</p>
+                          <p className="text-xs text-[#95856D]">{u.email}</p>
                         </td>
                         <td className="px-4 py-3.5">
                           <Badge variant="published">{u.role}</Badge>
@@ -236,7 +236,7 @@ const AdminUsersTab = () => {
                             {u.isActive ? 'Active' : 'Inactive'}
                           </Badge>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#777777]">
+                        <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#95856D]">
                           {formatEventDate(u.createdAt)}
                         </td>
                         <td className="px-5 py-3.5">
@@ -244,7 +244,7 @@ const AdminUsersTab = () => {
                             <button
                               type="button"
                               onClick={() => handleViewDetails(u._id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1.5 text-xs font-medium text-[#101113] hover:border-[#FF4B32]/45 hover:text-[#101113] cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#95856D]/25 bg-[#25130A] px-2.5 py-1.5 text-xs font-medium text-[#D6D8D0] hover:border-[#289075]/70 hover:text-[#D6D8D0] cursor-pointer"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               <span>View</span>
@@ -260,8 +260,8 @@ const AdminUsersTab = () => {
                               }
                               className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${
                                 u.isActive
-                                  ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
-                                  : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-500/20'
+                                  ? 'border-[#95856D]/45 bg-[#442A19] text-[#E6A39B] hover:bg-[#6A513A]/70'
+                                  : 'border-[#289075]/60 bg-[#135A49]/45 text-[#1DCBBD] hover:bg-[#135A49]/450/20'
                               }`}
                             >
                               {u.isActive ? (
@@ -285,7 +285,7 @@ const AdminUsersTab = () => {
               </table>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DADADA] px-5 py-3.5 text-xs text-[#777777]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#95856D]/25 px-5 py-3.5 text-xs text-[#95856D]">
               <span>
                 Showing page {pagination.page} of {pagination.totalPages} (
                 {formatNumber(pagination.total)} users)
@@ -317,12 +317,12 @@ const AdminUsersTab = () => {
 
       {/* User Detail Modal */}
       {(selectedUserDetail || detailLoading) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101113]/50 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#25130A]/80 p-4 backdrop-blur-xs">
           <Card className="relative w-full max-w-lg p-6">
             <button
               type="button"
               onClick={() => setSelectedUserDetail(null)}
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#777777] hover:bg-white/[0.06] hover:text-[#101113] cursor-pointer"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#95856D] hover:bg-white/[0.06] hover:text-[#D6D8D0] cursor-pointer"
               aria-label="Close details"
             >
               <X className="h-5 w-5" />
@@ -334,10 +334,10 @@ const AdminUsersTab = () => {
               selectedUserDetail && (
                 <div className="space-y-5">
                   <div>
-                    <h3 className="font-display text-xl font-bold text-[#101113]">
+                    <h3 className="font-display text-xl font-bold text-[#D6D8D0]">
                       {selectedUserDetail.user.name}
                     </h3>
-                    <p className="text-sm text-[#777777]">
+                    <p className="text-sm text-[#95856D]">
                       {selectedUserDetail.user.email}
                     </p>
                     <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -359,27 +359,27 @@ const AdminUsersTab = () => {
                   </div>
 
                   <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                      <p className="text-xs text-[#777777]">Organization</p>
-                      <p className="mt-1 font-medium text-[#101113]">
+                    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                      <p className="text-xs text-[#95856D]">Organization</p>
+                      <p className="mt-1 font-medium text-[#D6D8D0]">
                         {selectedUserDetail.user.organization || '—'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                      <p className="text-xs text-[#777777]">Registered</p>
-                      <p className="mt-1 font-medium text-[#101113]">
+                    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                      <p className="text-xs text-[#95856D]">Registered</p>
+                      <p className="mt-1 font-medium text-[#D6D8D0]">
                         {formatEventDate(selectedUserDetail.user.createdAt)}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                      <p className="text-xs text-[#777777]">Events Created</p>
-                      <p className="mt-1 font-medium text-[#101113]">
+                    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                      <p className="text-xs text-[#95856D]">Events Created</p>
+                      <p className="mt-1 font-medium text-[#D6D8D0]">
                         {formatNumber(selectedUserDetail.stats.eventsCreated)}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                      <p className="text-xs text-[#777777]">Bookings Made</p>
-                      <p className="mt-1 font-medium text-[#101113]">
+                    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                      <p className="text-xs text-[#95856D]">Bookings Made</p>
+                      <p className="mt-1 font-medium text-[#D6D8D0]">
                         {formatNumber(selectedUserDetail.stats.totalBookings)} (
                         {formatNumber(
                           selectedUserDetail.stats.confirmedBookings
@@ -387,11 +387,11 @@ const AdminUsersTab = () => {
                         confirmed)
                       </p>
                     </div>
-                    <div className="col-span-2 rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                      <p className="text-xs text-[#777777]">
+                    <div className="col-span-2 rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                      <p className="text-xs text-[#95856D]">
                         Total Confirmed Spend
                       </p>
-                      <p className="mt-1 font-display text-lg font-bold text-[#101113]">
+                      <p className="mt-1 font-display text-lg font-bold text-[#D6D8D0]">
                         {formatCurrency(selectedUserDetail.stats.totalSpent)}
                       </p>
                     </div>

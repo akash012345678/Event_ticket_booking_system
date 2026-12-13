@@ -121,9 +121,9 @@ const AdminBookingsTab = () => {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-4 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-4 md:grid-cols-4">
         <div className="relative md:col-span-2">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#95856D]" />
           <input
             type="text"
             value={search}
@@ -132,7 +132,7 @@ const AdminBookingsTab = () => {
               setPage(1);
             }}
             placeholder="Search reference or attendee name/email..."
-            className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2 pl-9 pr-3 text-sm text-[#101113] placeholder-[#777777] focus:border-[#FF4B32] focus:outline-none"
+            className="w-full rounded-lg border border-[#95856D]/25 bg-[#25130A] py-2 pl-9 pr-3 text-sm text-[#D6D8D0] placeholder-[#95856D]/70 focus:border-[#1DCBBD] focus:outline-none"
           />
         </div>
 
@@ -142,7 +142,7 @@ const AdminBookingsTab = () => {
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-2 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+          className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3 py-2 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
         >
           <option value="">All Statuses</option>
           <option value="confirmed">Confirmed</option>
@@ -155,7 +155,7 @@ const AdminBookingsTab = () => {
             setEventFilter(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-2 text-sm text-[#101113] focus:border-[#FF4B32] focus:outline-none"
+          className="rounded-lg border border-[#95856D]/25 bg-[#25130A] px-3 py-2 text-sm text-[#D6D8D0] focus:border-[#1DCBBD] focus:outline-none"
         >
           <option value="">All Events</option>
           {eventsList.map((evt) => (
@@ -169,9 +169,9 @@ const AdminBookingsTab = () => {
       {feedback && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3.5 text-sm text-[#D6D8D0]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -179,9 +179,9 @@ const AdminBookingsTab = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3.5 text-sm text-[#E6A39B]"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
           <span>{error}</span>
         </div>
       )}
@@ -203,7 +203,7 @@ const AdminBookingsTab = () => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#DADADA] bg-[#F3F3F1] text-xs uppercase tracking-wider text-[#777777]">
+                <thead className="border-b border-[#95856D]/25 bg-[#25130A] text-xs uppercase tracking-wider text-[#95856D]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Reference</th>
                     <th className="px-4 py-3 font-medium">Attendee</th>
@@ -214,35 +214,35 @@ const AdminBookingsTab = () => {
                     <th className="px-5 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DADADA]">
+                <tbody className="divide-y divide-[#95856D]/20">
                   {bookings.map((b) => (
                     <tr
                       key={b._id}
                       className="transition-colors hover:bg-white/[0.03]"
                     >
                       <td className="whitespace-nowrap px-5 py-3.5">
-                        <p className="font-mono text-xs text-[#FF4B32]">
+                        <p className="font-mono text-xs text-[#1DCBBD]">
                           {b.bookingReference}
                         </p>
-                        <p className="text-[11px] text-[#777777]">
+                        <p className="text-[11px] text-[#95856D]">
                           {formatEventDate(b.createdAt)}
                         </p>
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="font-medium text-[#101113]">
+                        <p className="font-medium text-[#D6D8D0]">
                           {b.attendee?.name}
                         </p>
-                        <p className="text-xs text-[#777777]">
+                        <p className="text-xs text-[#95856D]">
                           {b.attendee?.email}
                         </p>
                       </td>
-                      <td className="px-4 py-3.5 text-[#101113]">
+                      <td className="px-4 py-3.5 text-[#D6D8D0]">
                         {b.event?.name}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-[#3F4145]">
+                      <td className="px-4 py-3.5 text-right text-[#D6D8D0]/85">
                         {formatNumber(b.quantity)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium text-[#101113]">
+                      <td className="px-4 py-3.5 text-right font-medium text-[#D6D8D0]">
                         {formatCurrency(b.totalAmount)}
                       </td>
                       <td className="px-4 py-3.5">
@@ -253,7 +253,7 @@ const AdminBookingsTab = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedBooking(b)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1.5 text-xs font-medium text-[#101113] hover:border-[#FF4B32]/45 hover:text-[#101113] cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#95856D]/25 bg-[#25130A] px-2.5 py-1.5 text-xs font-medium text-[#D6D8D0] hover:border-[#289075]/70 hover:text-[#D6D8D0] cursor-pointer"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>View</span>
@@ -262,7 +262,7 @@ const AdminBookingsTab = () => {
                             <button
                               type="button"
                               onClick={() => setCancelTarget(b)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#95856D]/45 bg-[#442A19] px-2.5 py-1.5 text-xs font-medium text-[#E6A39B] hover:bg-[#6A513A]/70 cursor-pointer"
                             >
                               <XCircle className="h-3.5 w-3.5" />
                               <span>Cancel</span>
@@ -276,7 +276,7 @@ const AdminBookingsTab = () => {
               </table>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DADADA] px-5 py-3.5 text-xs text-[#777777]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#95856D]/25 px-5 py-3.5 text-xs text-[#95856D]">
               <span>
                 Showing page {pagination.page} of {pagination.totalPages} (
                 {formatNumber(pagination.total)} bookings)
@@ -308,12 +308,12 @@ const AdminBookingsTab = () => {
 
       {/* Booking Detail Modal */}
       {selectedBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101113]/50 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#25130A]/80 p-4 backdrop-blur-xs">
           <Card className="relative w-full max-w-lg p-6">
             <button
               type="button"
               onClick={() => setSelectedBooking(null)}
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#777777] hover:bg-white/[0.06] hover:text-[#101113] cursor-pointer"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#95856D] hover:bg-white/[0.06] hover:text-[#D6D8D0] cursor-pointer"
               aria-label="Close booking details"
             >
               <X className="h-5 w-5" />
@@ -321,10 +321,10 @@ const AdminBookingsTab = () => {
 
             <div className="space-y-4">
               <div>
-                <p className="font-mono text-xs text-[#FF4B32]">
+                <p className="font-mono text-xs text-[#1DCBBD]">
                   {selectedBooking.bookingReference}
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-[#101113]">
+                <h3 className="mt-1 font-display text-xl font-bold text-[#D6D8D0]">
                   {selectedBooking.event?.name}
                 </h3>
                 <div className="mt-2">
@@ -335,33 +335,33 @@ const AdminBookingsTab = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                  <p className="text-xs text-[#777777]">Attendee</p>
-                  <p className="mt-1 font-medium text-[#101113]">
+                <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                  <p className="text-xs text-[#95856D]">Attendee</p>
+                  <p className="mt-1 font-medium text-[#D6D8D0]">
                     {selectedBooking.attendee?.name}
                   </p>
-                  <p className="text-xs text-[#777777]">
+                  <p className="text-xs text-[#95856D]">
                     {selectedBooking.attendee?.email}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                  <p className="text-xs text-[#777777]">Quantity & Amount</p>
-                  <p className="mt-1 font-medium text-[#101113]">
+                <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                  <p className="text-xs text-[#95856D]">Quantity & Amount</p>
+                  <p className="mt-1 font-medium text-[#D6D8D0]">
                     {formatNumber(selectedBooking.quantity)} tickets
                   </p>
-                  <p className="text-xs text-[#E54029]">
+                  <p className="text-xs text-[#1DCBBD]">
                     {formatCurrency(selectedBooking.totalAmount)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                  <p className="text-xs text-[#777777]">Booked On</p>
-                  <p className="mt-1 text-xs font-medium text-[#101113]">
+                <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                  <p className="text-xs text-[#95856D]">Booked On</p>
+                  <p className="mt-1 text-xs font-medium text-[#D6D8D0]">
                     {formatEventDate(selectedBooking.createdAt)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
-                  <p className="text-xs text-[#777777]">Cancelled On</p>
-                  <p className="mt-1 text-xs font-medium text-[#101113]">
+                <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] p-3">
+                  <p className="text-xs text-[#95856D]">Cancelled On</p>
+                  <p className="mt-1 text-xs font-medium text-[#D6D8D0]">
                     {selectedBooking.cancelledAt
                       ? formatEventDate(selectedBooking.cancelledAt)
                       : '—'}

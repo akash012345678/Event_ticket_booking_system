@@ -17,15 +17,15 @@ const TrendsTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#101113]">{label}</p>
-      <p className="mt-1 text-emerald-600">
+    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#D6D8D0]">{label}</p>
+      <p className="mt-1 text-[#1DCBBD]">
         Confirmed: <span className="font-semibold">{formatNumber(row.confirmedBookings || 0)}</span>
       </p>
-      <p className="text-rose-600">
+      <p className="text-[#E6A39B]">
         Cancelled: <span className="font-semibold">{formatNumber(row.cancelledBookings || 0)}</span>
       </p>
-      <p className="text-[#FF4B32]">
+      <p className="text-[#1DCBBD]">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span>
       </p>
     </div>
@@ -50,30 +50,30 @@ const BookingTrendsChart = ({
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#101113]">
+          <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
             Booking Trends
           </h2>
-          <p className="text-xs text-[#777777] capitalize">
+          <p className="text-xs text-[#95856D] capitalize">
             {granularity} confirmed & cancelled bookings
           </p>
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-emerald-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-1.5 text-[#1DCBBD]">
+            <span className="h-2 w-2 rounded-full bg-[#1DCBBD]" />
             Confirmed: {formatNumber(confirmedCount)}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-rose-700">
-            <span className="h-2 w-2 rounded-full bg-rose-400" />
+          <span className="inline-flex items-center gap-1.5 text-[#E6A39B]">
+            <span className="h-2 w-2 rounded-full bg-[#95856D]" />
             Cancelled: {formatNumber(cancelledCount)}
           </span>
         </div>
       </div>
 
       {totalCount > 0 && (
-        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-rose-500/30">
+        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-[#442A19]0/30">
           <div
-            className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+            className="h-full rounded-full bg-[#1DCBBD] transition-all duration-500"
             style={{ width: `${confirmedPct}%` }}
           />
         </div>
@@ -96,12 +96,12 @@ const BookingTrendsChart = ({
             >
               <defs>
                 <linearGradient id="confirmedFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#FF4B32" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#FF4B32" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#1DCBBD" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#1DCBBD" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="cancelledFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#F43F5E" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#F43F5E" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#95856D" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#95856D" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid
@@ -127,14 +127,14 @@ const BookingTrendsChart = ({
               <Area
                 type="monotone"
                 dataKey="confirmedBookings"
-                stroke="#FF4B32"
+                stroke="#1DCBBD"
                 strokeWidth={2.25}
                 fill="url(#confirmedFill)"
               />
               <Area
                 type="monotone"
                 dataKey="cancelledBookings"
-                stroke="#F43F5E"
+                stroke="#95856D"
                 strokeWidth={1.75}
                 fill="url(#cancelledFill)"
               />

@@ -57,8 +57,8 @@ const CustomerHistoryTab = ({
             onClick={() => setFilter(opt.value)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               filter === opt.value
-                ? 'border-[#FF4B32]/45 bg-[#FF4B32]/10 text-[#E54029]'
-                : 'border-[#DADADA] bg-[#F3F3F1] text-[#777777] hover:border-[#DADADA] hover:text-[#101113]'
+                ? 'border-[#289075]/70 bg-[#135A49]/45 text-[#1DCBBD]'
+                : 'border-[#95856D]/25 bg-[#25130A] text-[#95856D] hover:border-[#95856D]/25 hover:text-[#D6D8D0]'
             }`}
           >
             {opt.label}
@@ -91,7 +91,7 @@ const CustomerHistoryTab = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#DADADA] bg-[#F3F3F1] text-xs uppercase tracking-wider text-[#777777]">
+              <thead className="border-b border-[#95856D]/25 bg-[#25130A] text-xs uppercase tracking-wider text-[#95856D]">
                 <tr>
                   <th className="px-5 py-3 font-medium">Reference</th>
                   <th className="px-4 py-3 font-medium">Event</th>
@@ -102,7 +102,7 @@ const CustomerHistoryTab = ({
                   <th className="px-5 py-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DADADA]">
+              <tbody className="divide-y divide-[#95856D]/20">
                 {filtered.map((booking) => {
                   const category = categorize(booking);
                   const canCancel = category === 'upcoming';
@@ -112,21 +112,21 @@ const CustomerHistoryTab = ({
                       key={booking._id}
                       className="transition-colors hover:bg-white/[0.03]"
                     >
-                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-[#FF4B32]">
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-[#1DCBBD]">
                         {booking.bookingReference}
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-[#101113]">
+                      <td className="px-4 py-3.5 font-medium text-[#D6D8D0]">
                         {booking.event?.name || 'Event Unavailable'}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#777777]">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#95856D]">
                         {booking.event?.date
                           ? formatEventDate(booking.event.date)
                           : '—'}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-[#3F4145]">
+                      <td className="px-4 py-3.5 text-right text-[#D6D8D0]/85">
                         {formatNumber(booking.quantity)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium text-[#101113]">
+                      <td className="px-4 py-3.5 text-right font-medium text-[#D6D8D0]">
                         {booking.totalAmount === 0
                           ? 'Free'
                           : formatCurrency(booking.totalAmount)}
@@ -146,7 +146,7 @@ const CustomerHistoryTab = ({
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             to={`/bookings/${booking._id}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1.5 text-xs font-medium text-[#101113] hover:border-[#FF4B32]/45 hover:text-[#101113]"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#95856D]/25 bg-[#25130A] px-2.5 py-1.5 text-xs font-medium text-[#D6D8D0] hover:border-[#289075]/70 hover:text-[#D6D8D0]"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>View</span>
@@ -156,7 +156,7 @@ const CustomerHistoryTab = ({
                               type="button"
                               onClick={() => setCancelTarget(booking)}
                               disabled={cancellingId === booking._id}
-                              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#95856D]/45 bg-[#442A19] px-2.5 py-1.5 text-xs font-medium text-[#E6A39B] hover:bg-[#6A513A]/70 disabled:opacity-50 cursor-pointer"
                             >
                               <XCircle className="h-3.5 w-3.5" />
                               <span>Cancel</span>

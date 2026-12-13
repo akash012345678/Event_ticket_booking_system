@@ -9,12 +9,12 @@ import { formatCurrency, formatNumber } from '../../utils/formatters';
 const RecentBookingsTable = ({ bookings = [], loading = false }) => {
   return (
     <Card className="overflow-hidden">
-      <div className="flex items-center justify-between border-b border-[#DADADA] px-5 py-4">
+      <div className="flex items-center justify-between border-b border-[#95856D]/25 px-5 py-4">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#101113]">
+          <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
             Recent Bookings
           </h2>
-          <p className="text-xs text-[#777777]">
+          <p className="text-xs text-[#95856D]">
             Latest confirmed and cancelled ticket reservations
           </p>
         </div>
@@ -35,7 +35,7 @@ const RecentBookingsTable = ({ bookings = [], loading = false }) => {
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#DADADA] bg-[#F3F3F1] text-xs uppercase tracking-wider text-[#777777]">
+            <thead className="border-b border-[#95856D]/25 bg-[#25130A] text-xs uppercase tracking-wider text-[#95856D]">
               <tr>
                 <th className="px-5 py-3 font-medium">Reference</th>
                 <th className="px-4 py-3 font-medium">Event</th>
@@ -46,31 +46,31 @@ const RecentBookingsTable = ({ bookings = [], loading = false }) => {
                 <th className="px-5 py-3 font-medium">Booked At</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DADADA]">
+            <tbody className="divide-y divide-[#95856D]/20">
               {bookings.map((booking) => (
                 <tr
                   key={booking._id}
                   className="transition-colors hover:bg-white/[0.03]"
                 >
-                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-[#FF4B32]">
+                  <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-[#1DCBBD]">
                     {booking.bookingReference}
                   </td>
-                  <td className="px-4 py-3.5 text-[#101113]">
+                  <td className="px-4 py-3.5 text-[#D6D8D0]">
                     {booking.eventName}
                   </td>
-                  <td className="px-4 py-3.5 font-medium text-[#101113]">
+                  <td className="px-4 py-3.5 font-medium text-[#D6D8D0]">
                     {booking.attendeeName}
                   </td>
-                  <td className="px-4 py-3.5 text-right text-[#3F4145]">
+                  <td className="px-4 py-3.5 text-right text-[#D6D8D0]/85">
                     {formatNumber(booking.quantity)}
                   </td>
-                  <td className="px-4 py-3.5 text-right font-medium text-[#101113]">
+                  <td className="px-4 py-3.5 text-right font-medium text-[#D6D8D0]">
                     {formatCurrency(booking.totalAmount)}
                   </td>
                   <td className="px-4 py-3.5">
                     <Badge variant={booking.status}>{booking.status}</Badge>
                   </td>
-                  <td className="whitespace-nowrap px-5 py-3.5 text-xs text-[#777777]">
+                  <td className="whitespace-nowrap px-5 py-3.5 text-xs text-[#95856D]">
                     {formatEventDate(booking.createdAt)}
                   </td>
                 </tr>

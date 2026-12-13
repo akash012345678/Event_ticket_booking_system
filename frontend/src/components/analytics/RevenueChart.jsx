@@ -17,12 +17,12 @@ const RevenueTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#101113]">{label}</p>
-      <p className="mt-1 text-[#FF4B32]">
+    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#D6D8D0]">{label}</p>
+      <p className="mt-1 text-[#1DCBBD]">
         Revenue: <span className="font-semibold">{formatCurrency(row.revenue || 0)}</span>
       </p>
-      <p className="text-[#3F4145]">
+      <p className="text-[#D6D8D0]/85">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span>
       </p>
     </div>
@@ -39,15 +39,15 @@ const RevenueChart = ({
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#101113]">
+          <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
             Revenue Over Time
           </h2>
-          <p className="text-xs text-[#777777] capitalize">
+          <p className="text-xs text-[#95856D] capitalize">
             {granularity} confirmed booking revenue
           </p>
         </div>
         {totals && (
-          <span className="rounded-lg border border-[#FF4B32]/30 bg-[#FF4B32]/10 px-2.5 py-1 text-xs font-semibold text-[#E54029]">
+          <span className="rounded-lg border border-[#289075]/55 bg-[#135A49]/45 px-2.5 py-1 text-xs font-semibold text-[#1DCBBD]">
             Total: {formatCurrency(totals.revenue || 0)}
           </span>
         )}
@@ -90,7 +90,7 @@ const RevenueChart = ({
               <Tooltip content={<RevenueTooltip />} />
               <Bar
                 dataKey="revenue"
-                fill="#FF4B32"
+                fill="#1DCBBD"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={42}
               />

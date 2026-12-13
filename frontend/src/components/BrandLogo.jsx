@@ -7,7 +7,7 @@ const BrandLogo = ({ to = '/', size = 'md' }) => {
   return (
     <Link to={to} className="inline-flex items-center gap-2.5 group">
       <div
-        className={`${iconSize} flex items-center justify-center rounded-md bg-[#101113] text-[#F3F3F1] transition-transform duration-200 group-hover:scale-105`}
+        className={`${iconSize} flex items-center justify-center rounded-md bg-[#1DCBBD] text-[#25130A] transition-transform duration-200 group-hover:scale-105`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -22,13 +22,13 @@ const BrandLogo = ({ to = '/', size = 'md' }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="12" cy="7" r="2.2" fill="#FF4B32" />
+          <circle cx="12" cy="7" r="2" fill="#25130A" />
         </svg>
       </div>
       <span
-        className={`${textSize} font-display font-bold tracking-tight text-[#101113]`}
+        className={`${textSize} font-display font-semibold tracking-tight text-[#D6D8D0]`}
       >
-        Venue<span className="text-[#FF4B32]">Flow</span>
+        Venue<span className="text-[#1DCBBD]">Flow</span>
       </span>
     </Link>
   );

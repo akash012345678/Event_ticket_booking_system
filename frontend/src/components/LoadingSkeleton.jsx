@@ -4,7 +4,7 @@ const LoadingSkeleton = ({ rows = 3, className = '' }) => {
       {Array.from({ length: rows }).map((_, index) => (
         <div
           key={index}
-          className="h-11 w-full animate-pulse rounded-lg bg-[#E7E7E4]"
+          className="h-11 w-full animate-pulse rounded-lg bg-[#6A513A]/30"
         />
       ))}
     </div>

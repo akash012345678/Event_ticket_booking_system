@@ -38,14 +38,14 @@ import { fetchAdminOverview } from '../../services/analyticsService';
 import { getApiErrorMessage } from '../../utils/authRedirects';
 import { formatCurrency, formatNumber } from '../../utils/formatters';
 
-const STATUS_COLORS = ['#10B981', '#F43F5E'];
+const STATUS_COLORS = ['#1DCBBD', '#95856D'];
 
 const UserGrowthTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#101113]">{label}</p>
-      <p className="mt-1 text-[#FF4B32]">
+    <div className="rounded-xl border border-[#95856D]/25 bg-[#25130A] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#D6D8D0]">{label}</p>
+      <p className="mt-1 text-[#1DCBBD]">
         New Users: <span className="font-semibold">{formatNumber(payload[0].value)}</span>
       </p>
     </div>
@@ -162,7 +162,7 @@ const AdminOverviewTab = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[#777777]">
+        <p className="text-sm text-[#95856D]">
           Platform-wide metrics aggregated live from MongoDB Atlas.
         </p>
         <Button
@@ -192,10 +192,10 @@ const AdminOverviewTab = () => {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-4 text-sm text-[#E6A39B]"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
             <span>{error}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={loadOverview}>
@@ -209,7 +209,7 @@ const AdminOverviewTab = () => {
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-32 animate-pulse rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-5"
+              className="h-32 animate-pulse rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-5"
             />
           ))}
         </div>
@@ -246,10 +246,10 @@ const AdminOverviewTab = () => {
         {/* User Growth */}
         <Card className="p-5 lg:col-span-2">
           <div className="mb-4">
-            <h2 className="font-display text-base font-semibold text-[#101113]">
+            <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
               User Growth
             </h2>
-            <p className="text-xs text-[#777777]">
+            <p className="text-xs text-[#95856D]">
               Daily new user registrations in selected range
             </p>
           </div>
@@ -298,7 +298,7 @@ const AdminOverviewTab = () => {
                   <Area
                     type="monotone"
                     dataKey="newUsers"
-                    stroke="#777777"
+                    stroke="#95856D"
                     strokeWidth={2.25}
                     fill="url(#userGrowthFill)"
                   />
@@ -311,10 +311,10 @@ const AdminOverviewTab = () => {
         {/* Booking Status Distribution */}
         <Card className="p-5">
           <div className="mb-4">
-            <h2 className="font-display text-base font-semibold text-[#101113]">
+            <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
               Booking Status
             </h2>
-            <p className="text-xs text-[#777777]">
+            <p className="text-xs text-[#95856D]">
               Confirmed vs cancelled distribution
             </p>
           </div>
@@ -362,7 +362,7 @@ const AdminOverviewTab = () => {
                 {statusDistribution.map((entry, idx) => (
                   <span
                     key={entry.status}
-                    className="inline-flex items-center gap-1.5 capitalize text-[#3F4145]"
+                    className="inline-flex items-center gap-1.5 capitalize text-[#D6D8D0]/85"
                   >
                     <span
                       className="h-2.5 w-2.5 rounded-full"
@@ -382,10 +382,10 @@ const AdminOverviewTab = () => {
       {/* Top Performing Events */}
       <Card className="p-5">
         <div className="mb-4">
-          <h2 className="font-display text-base font-semibold text-[#101113]">
+          <h2 className="font-display text-base font-semibold text-[#D6D8D0]">
             Top-Performing Events
           </h2>
-          <p className="text-xs text-[#777777]">
+          <p className="text-xs text-[#95856D]">
             Highest confirmed booking revenue across the platform
           </p>
         </div>
@@ -443,7 +443,7 @@ const AdminOverviewTab = () => {
                 />
                 <Bar
                   dataKey="revenue"
-                  fill="#FF4B32"
+                  fill="#1DCBBD"
                   radius={[0, 6, 6, 0]}
                   barSize={22}
                 />

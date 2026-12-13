@@ -96,12 +96,12 @@ const CustomerDashboardPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#D6D8D0] sm:text-3xl">
               Welcome back, {user?.name?.split(' ')[0] || 'Guest'}
             </h1>
             <Badge variant="published">Attendee</Badge>
           </div>
-          <p className="mt-1 text-sm text-[#777777]">
+          <p className="mt-1 text-sm text-[#95856D]">
             Track your upcoming events, manage tickets, view history, and update your profile.
           </p>
         </div>
@@ -129,7 +129,7 @@ const CustomerDashboardPage = () => {
 
       <nav
         aria-label="Customer dashboard sections"
-        className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-2"
+        className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-2"
       >
         {TABS.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id;
@@ -140,8 +140,8 @@ const CustomerDashboardPage = () => {
               onClick={() => handleSelectTab(id)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? 'border border-[#FF4B32]/35 bg-[#FF4B32]/10 text-[#E54029] shadow-sm'
-                  : 'border border-transparent text-[#777777] hover:bg-white/[0.05] hover:text-[#101113]'
+                  ? 'border border-[#289075]/60 bg-[#135A49]/45 text-[#1DCBBD] shadow-sm'
+                  : 'border border-transparent text-[#95856D] hover:bg-white/[0.05] hover:text-[#D6D8D0]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -154,9 +154,9 @@ const CustomerDashboardPage = () => {
       {feedback && (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm text-emerald-800"
+          className="flex items-center gap-2.5 rounded-xl border border-[#289075]/60 bg-[#135A49]/45 p-3.5 text-sm text-[#D6D8D0]"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1DCBBD]" />
           <span>{feedback}</span>
         </div>
       )}
@@ -164,10 +164,10 @@ const CustomerDashboardPage = () => {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-800"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#95856D]/45 bg-[#442A19] p-3.5 text-sm text-[#E6A39B]"
         >
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#E6A39B]" />
             <span>{error}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={loadData}>

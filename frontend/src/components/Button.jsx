@@ -1,12 +1,12 @@
 const VARIANTS = {
   primary:
-    'bg-[#FF4B32] text-[#FFFFFF] hover:bg-[#E54029] active:scale-[0.98] border border-[#FF4B32]',
+    'bg-[#1DCBBD] text-[#25130A] hover:bg-[#289075] hover:text-[#D6D8D0] active:scale-[0.98] border border-[#1DCBBD]',
   secondary:
-    'bg-[#101113] text-[#FFFFFF] hover:bg-[#27292E] active:scale-[0.98] border border-[#101113]',
+    'bg-[#442A19] text-[#D6D8D0] hover:bg-[#6A513A] active:scale-[0.98] border border-[#95856D]/40',
   outline:
-    'bg-transparent text-[#101113] hover:bg-[#101113] hover:text-[#FFFFFF] active:scale-[0.98] border border-[#101113]',
+    'bg-transparent text-[#D6D8D0] hover:bg-[#442A19] active:scale-[0.98] border border-[#95856D]/60',
   ghost:
-    'bg-transparent text-[#777777] hover:text-[#101113] hover:bg-[#101113]/5 active:scale-[0.98]',
+    'bg-transparent text-[#95856D] hover:text-[#D6D8D0] hover:bg-[#442A19]/60 active:scale-[0.98]',
 };
 
 const SIZES = {
@@ -26,7 +26,7 @@ const Button = ({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-tight transition-all duration-150 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
       {...props}
     >
       {children}

@@ -37,7 +37,7 @@ const AdminDashboardPage = () => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#D6D8D0] sm:text-3xl">
               Admin Console
             </h1>
             <Badge variant="published">
@@ -45,8 +45,8 @@ const AdminDashboardPage = () => {
               Admin Only
             </Badge>
           </div>
-          <p className="mt-1 text-sm text-[#777777]">
-            Signed in as <span className="text-[#101113]">{user?.email}</span>. Manage platform users, events, bookings, and analytics.
+          <p className="mt-1 text-sm text-[#95856D]">
+            Signed in as <span className="text-[#D6D8D0]">{user?.email}</span>. Manage platform users, events, bookings, and analytics.
           </p>
         </div>
       </div>
@@ -54,7 +54,7 @@ const AdminDashboardPage = () => {
       {/* Section Navigation */}
       <nav
         aria-label="Admin console sections"
-        className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-2"
+        className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#95856D]/25 bg-[#25130A] p-2"
       >
         {TABS.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id;
@@ -65,8 +65,8 @@ const AdminDashboardPage = () => {
               onClick={() => handleSelectTab(id)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                 isActive
-                  ? 'border border-[#FF4B32]/35 bg-[#FF4B32]/10 text-[#E54029] shadow-sm'
-                  : 'border border-transparent text-[#777777] hover:bg-white/[0.05] hover:text-[#101113]'
+                  ? 'border border-[#289075]/60 bg-[#135A49]/45 text-[#1DCBBD] shadow-sm'
+                  : 'border border-transparent text-[#95856D] hover:bg-white/[0.05] hover:text-[#D6D8D0]'
               }`}
             >
               <Icon className="h-4 w-4" />
