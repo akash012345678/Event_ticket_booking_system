@@ -369,17 +369,45 @@ npm run build   # vite build: succeeded with route-level code splitting
 
 ## 12. Application Screenshots
 
-Genuine runtime screenshots are not yet committed to the repository. Capture and place them in a `docs/screenshots/` folder for the following views before final submission:
+### Landing Page
+Cinematic concert hero showcasing the Deep Cocoa, Warm Canyon Brown, and Bright Turquoise theme with primary event discovery actions.
 
-| Page / View | Suggested Filename | Status |
-|---|---|---|
-| Landing Page (Hero & Featured Events) | `docs/screenshots/landing-page.png` | Pending |
-| Login / Registration | `docs/screenshots/auth-login.png` | Pending |
-| Event Discovery (`/events`) | `docs/screenshots/events-list.png` | Pending |
-| Event Details & Booking (`/events/:id`) | `docs/screenshots/event-details.png` | Pending |
-| Customer Dashboard & My Tickets (`/customer`) | `docs/screenshots/customer-dashboard.png` | Pending |
-| Organizer Analytics Dashboard (`/dashboard`) | `docs/screenshots/organizer-dashboard.png` | Pending |
-| Admin Console (`/admin`) | `docs/screenshots/admin-dashboard.png` | Pending |
+![VenueFlow Landing Page](screenshots/01-landing-page.png)
+
+### Authentication
+Split login interface combining the branded sign-in card with live concert photography.
+
+![VenueFlow Authentication](screenshots/02-authentication.png)
+
+### Event Discovery
+Event listing view featuring search, category pills, date filtering, event photography, seat availability, and pricing.
+
+![Event Discovery](screenshots/03-event-discovery.png)
+
+### Event Details
+Detailed event page displaying cover imagery, category, code, price, full description, schedule, venue, and organizer metadata.
+
+![Event Details](screenshots/04-event-details.png)
+
+### Customer Dashboard
+Attendee overview displaying live KPIs (total bookings, tickets purchased, upcoming/completed/cancelled counts, and total spending) plus upcoming booked events.
+
+![Customer Dashboard](screenshots/05-customer-dashboard.png)
+
+### Analytics Charts
+Live booking trends, revenue over time, user growth, and booking status distribution charts powered by Recharts and MongoDB aggregations.
+
+![Organizer Dashboard](screenshots/06-organizer-dashboard.png)
+
+### Admin Dashboard
+Platform-wide Admin Console overview with live user, event, booking, revenue, and occupancy KPIs, plus date-range filters and management tabs.
+
+![Admin Dashboard](screenshots/07-admin-dashboard.png)
+
+### My Bookings (Booking History)
+Customer booking history showing booking references, event details, quantities, amounts, statuses, filters, and view/cancel actions.
+
+![My Bookings](screenshots/08-my-bookings.png)
 
 ---
 
