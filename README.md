@@ -417,7 +417,7 @@ Customer booking history showing booking references, event details, quantities, 
 
 This project was developed with assistance from two AI tools: **ChatGPT** and **Antigravity**. For the full breakdown of tool responsibilities, developer involvement, and reflection, see [AI_ASSISTANCE.md](AI_ASSISTANCE.md).
 
-> Complete, original, unedited AI conversation histories are required separately in the root `prompts/` folder (not yet committed).
+> AI documentation under `prompts/` includes the redacted Antigravity session transcript (`prompts/Antigravity/session-5d0cb7fd.jsonl`) and a structured ChatGPT interaction record (`prompts/ChatGPT/ChatGPT_Interaction_Record.md`, prepared from available notes — not a raw ChatGPT export).
 
 ### ChatGPT
 - Used for architecture planning, milestone breakdown, requirement reviews, drafting prompts/checklists, and reasoning through edge cases (such as transaction safety, RBAC isolation, and assessment readiness).
