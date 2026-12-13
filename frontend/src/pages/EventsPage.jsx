@@ -16,6 +16,7 @@ import LoadingSkeleton from '../components/LoadingSkeleton';
 import { useAuth } from '../hooks/useAuth';
 import { fetchEvents } from '../services/eventService';
 import { getApiErrorMessage } from '../utils/authRedirects';
+import { getEventCoverImage } from '../utils/categoryImages';
 import {
   EVENT_CATEGORIES,
   formatEventDate,
@@ -99,10 +100,10 @@ const EventsPage = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF] sm:text-3xl">
             Events
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#929DA7]">
             Browse live events, ticket pricing, and real-time seat availability.
           </p>
         </div>
@@ -121,13 +122,13 @@ const EventsPage = () => {
       <Card className="p-4 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by event name or venue..."
-              className="w-full rounded-xl border border-slate-700/80 bg-[#070B14] py-2 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="w-full rounded-xl border border-[#929DA7]/25 bg-[#101113] py-2 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
             />
           </div>
 
@@ -140,7 +141,7 @@ const EventsPage = () => {
                 setPage(1);
               }}
               aria-label="Filter by date"
-              className="rounded-xl border border-slate-700/80 bg-[#070B14] px-3 py-2 text-xs text-slate-200 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+              className="rounded-xl border border-[#929DA7]/25 bg-[#101113] px-3 py-2 text-xs text-[#F5F3EF] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
             />
             {(search || category !== 'All' || dateFilter) && (
               <Button variant="ghost" size="sm" onClick={resetFilters}>
@@ -158,8 +159,8 @@ const EventsPage = () => {
               onClick={() => handleCategoryChange(cat)}
               className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                 category === cat
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30'
-                  : 'bg-[#070B14] text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
+                  ? 'bg-[#FF4B32] text-[#F5F3EF]'
+                  : 'bg-[#101113] text-[#929DA7] border border-[#929DA7]/15 hover:text-[#F5F3EF] hover:border-[#929DA7]/25'
               }`}
             >
               {cat}
@@ -232,57 +233,55 @@ const EventsPage = () => {
                   className="block group"
                 >
                   <Card hover className="flex h-full flex-col justify-between overflow-hidden">
-                    {evt.imageUrl && (
-                      <div className="h-36 w-full overflow-hidden border-b border-slate-800/80 bg-slate-900">
-                        <img
-                          src={evt.imageUrl}
-                          alt={evt.name}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#929DA7]/15 bg-[#101113]">
+                      <img
+                        src={getEventCoverImage(evt)}
+                        alt={evt.name}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-300">
+                          <span className="rounded-lg border border-[#FF4B32]/20 bg-[#FF4B32]/12 px-2.5 py-0.5 text-xs font-medium text-[#FF7A66]">
                             {evt.category}
                           </span>
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span className="font-mono text-[11px] text-[#929DA7]">
                             {evt.eventCode}
                           </span>
                         </div>
 
-                        <h2 className="mt-3.5 font-display text-lg font-semibold text-white group-hover:text-blue-300 transition-colors">
+                        <h2 className="mt-3.5 font-display text-lg font-semibold text-[#F5F3EF] group-hover:text-[#FF7A66] transition-colors">
                           {evt.name}
                         </h2>
 
-                        <div className="mt-3 space-y-1.5 text-xs text-slate-400">
+                        <div className="mt-3 space-y-1.5 text-xs text-[#929DA7]">
                           <p className="flex items-center gap-2">
-                            <CalendarDays className="h-3.5 w-3.5 text-blue-400" />
+                            <CalendarDays className="h-3.5 w-3.5 text-[#FF4B32]" />
                             <span>{formatEventDate(evt.date)}</span>
                           </p>
                           <p className="flex items-center gap-2">
-                            <MapPin className="h-3.5 w-3.5 text-blue-400" />
+                            <MapPin className="h-3.5 w-3.5 text-[#FF4B32]" />
                             <span className="truncate">{evt.venue}</span>
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-6 border-t border-slate-800/80 pt-4">
+                      <div className="mt-6 border-t border-[#929DA7]/15 pt-4">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-400">
+                          <span className="text-[#929DA7]">
                             {formatNumber(evt.availableSeats)} of{' '}
                             {formatNumber(evt.totalSeats)} seats left
                           </span>
-                          <span className="font-semibold text-white">
+                          <span className="font-semibold text-[#F5F3EF]">
                             {evt.ticketPrice === 0
                               ? 'Free'
                               : formatCurrency(evt.ticketPrice)}
                           </span>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#17191C]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400"
+                            className="h-full rounded-full bg-gradient-to-r from-[#FF4B32] to-[#FF7A66]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -296,10 +295,10 @@ const EventsPage = () => {
 
           {/* Pagination */}
           {pagination.totalPages > 1 && (
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-4 text-xs text-slate-400 sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-[#929DA7]/15 pt-4 text-xs text-[#929DA7] sm:flex-row">
               <span>
-                Showing page <strong className="text-white">{pagination.page}</strong> of{' '}
-                <strong className="text-white">{pagination.totalPages}</strong> (
+                Showing page <strong className="text-[#F5F3EF]">{pagination.page}</strong> of{' '}
+                <strong className="text-[#F5F3EF]">{pagination.totalPages}</strong> (
                 {formatNumber(pagination.total)} total events)
               </span>
               <div className="flex items-center gap-2">

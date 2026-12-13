@@ -70,7 +70,7 @@ const EditEventPage = () => {
       <div className="mx-auto max-w-3xl space-y-4">
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-[#929DA7] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Events</span>
@@ -90,7 +90,7 @@ const EditEventPage = () => {
       <div className="mx-auto max-w-3xl space-y-4">
         <Link
           to={`/events/${id}`}
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-[#929DA7] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Event</span>
@@ -100,7 +100,7 @@ const EditEventPage = () => {
           <h2 className="mt-3 font-display text-lg font-semibold text-white">
             Permission Denied
           </h2>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-1.5 text-sm text-[#929DA7]">
             You can only edit events that you created.
           </p>
         </Card>
@@ -113,7 +113,7 @@ const EditEventPage = () => {
       <div>
         <Link
           to={`/events/${id}`}
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#929DA7] hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Event</span>
@@ -121,8 +121,8 @@ const EditEventPage = () => {
         <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
           Edit Event
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Update details for <span className="text-slate-200">{event.name}</span>.
+        <p className="mt-1 text-sm text-[#929DA7]">
+          Update details for <span className="text-[#F5F3EF]">{event.name}</span>.
         </p>
       </div>
 

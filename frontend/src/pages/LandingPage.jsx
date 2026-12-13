@@ -1,145 +1,387 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
-  CalendarCheck2,
+  CalendarDays,
+  Check,
+  MapPin,
   ShieldCheck,
-  Sparkles,
   Ticket,
-  Users,
 } from 'lucide-react';
 import Button from '../components/Button';
-import Card from '../components/Card';
+import { fetchEvents } from '../services/eventService';
+import {
+  CATEGORY_IMAGES,
+  HERO_STAGE_IMAGE,
+  ORGANIZER_STAGE_IMAGE,
+  getEventCoverImage,
+} from '../utils/categoryImages';
+import { formatEventDate } from '../utils/eventConstants';
+import { formatCurrency } from '../utils/formatters';
 
-const FEATURES = [
+const CATEGORIES = [
+  { name: 'Concert', desc: 'Live music & stadium nights' },
+  { name: 'Conference', desc: 'Summits, talks & expos' },
+  { name: 'Sports', desc: 'Matches & championships' },
+  { name: 'Theatre', desc: 'Stage plays & performances' },
+  { name: 'Workshop', desc: 'Hands-on creative sessions' },
+];
+
+const STEPS = [
   {
-    icon: Ticket,
-    title: 'Smart Ticketing & Tiers',
-    description:
-      'Launch VIP, early-bird, and general admission tiers with real-time seat inventory tracking.',
+    num: '01',
+    title: 'Discover live stages',
+    desc: 'Browse concerts, conferences, workshops, and performances with live seat availability.',
   },
   {
-    icon: BarChart3,
-    title: 'Live Revenue Analytics',
-    description:
-      'Monitor booking velocity, conversion rates, and revenue trends across every event.',
+    num: '02',
+    title: 'Reserve atomically',
+    desc: 'Every booking runs inside a MongoDB transaction — zero overselling, instant confirmation.',
   },
   {
-    icon: Users,
-    title: 'Attendee Operations',
-    description:
-      'Manage guest lists, track check-in status, and export attendee rosters in seconds.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Capacity & Seat Control',
-    description:
-      'Prevent overselling with automated venue capacity limits and instant availability updates.',
+    num: '03',
+    title: 'Manage & analyze',
+    desc: 'Organizers track revenue, ticket velocity, and capacity utilization in real time.',
   },
 ];
 
 const LandingPage = () => {
-  return (
-    <div className="relative overflow-hidden">
-      {/* Ambient electric blue glow */}
-      <div
-        className="pointer-events-none absolute -top-36 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-[130px]"
-        aria-hidden="true"
-      />
+  const [featuredEvents, setFeaturedEvents] = useState([]);
+  const [loadingEvents, setLoadingEvents] = useState(true);
 
-      {/* Hero Section */}
-      <section className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-300">
-            <Sparkles className="h-3.5 w-3.5 text-blue-400" />
-            <span>Modern Event Operations & Ticketing Platform</span>
+  useEffect(() => {
+    let active = true;
+    fetchEvents({ limit: 3 })
+      .then((data) => {
+        if (active) setFeaturedEvents(data.events || []);
+      })
+      .catch(() => {
+        if (active) setFeaturedEvents([]);
+      })
+      .finally(() => {
+        if (active) setLoadingEvents(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <div className="bg-[#17191C] text-[#F5F3EF]">
+      {/* Hero Section — Editorial Split with Live Stage Photography */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="space-y-7 lg:col-span-6">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#929DA7]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FF4B32]" />
+              Event Operations & Ticketing
+            </p>
+
+            <h1 className="font-display text-5xl font-bold leading-[1.03] tracking-tight text-[#F5F3EF] sm:text-6xl lg:text-7xl">
+              Every Event{' '}
+              <span className="text-[#FF4B32]">Deserves a Stage.</span>
+            </h1>
+
+            <p className="max-w-lg text-base leading-relaxed text-[#929DA7] sm:text-lg">
+              Discover extraordinary experiences, manage unforgettable events,
+              and bring people together with VenueFlow.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link to="/events">
+                <Button variant="primary" size="lg">
+                  <span>Explore Events</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/register">
+                <Button variant="outline" size="lg">
+                  Get Started
+                </Button>
+              </Link>
+            </div>
           </div>
 
-          <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-            Orchestrate unforgettable events with{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-cyan-300 bg-clip-text text-transparent">
-              real-time clarity
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            VenueFlow empowers organizers to launch events, manage ticket capacity,
-            monitor live bookings, and analyze performance from one unified command center.
-          </p>
-
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <Link to="/dashboard">
-              <Button variant="primary" size="lg">
-                <span>Explore Organizer Dashboard</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link to="/register">
-              <Button variant="secondary" size="lg">
-                Create Organizer Account
-              </Button>
-            </Link>
+          <div className="lg:col-span-6">
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#929DA7]/15 bg-[#101113]">
+              <img
+                src={HERO_STAGE_IMAGE}
+                alt="Live concert stage lighting and audience"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section
-        id="features"
-        className="mx-auto max-w-7xl border-t border-slate-800/70 px-4 py-20 sm:px-6 lg:px-8"
-      >
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-            Platform Capabilities
+      {/* Featured Events — Live from Backend API */}
+      <section className="border-t border-[#929DA7]/15 bg-[#101113]/50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF4B32]">
+                Now On Stage
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F3EF] sm:text-4xl">
+                Featured Events
+              </h2>
+            </div>
+            <Link
+              to="/events"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#929DA7] transition-colors hover:text-[#FF4B32]"
+            >
+              <span>View all events</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {loadingEvents ? (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-96 animate-pulse rounded-xl bg-[#292D32]/60"
+                />
+              ))}
+            </div>
+          ) : featuredEvents.length === 0 ? (
+            <div className="mt-10 rounded-xl border border-dashed border-[#929DA7]/25 bg-[#17191C] px-6 py-16 text-center">
+              <Ticket className="mx-auto h-8 w-8 text-[#FF4B32]" />
+              <p className="mt-3 font-display text-lg font-semibold text-[#F5F3EF]">
+                New events are coming soon
+              </p>
+              <p className="mt-1 text-sm text-[#929DA7]">
+                Organizers can publish live events right from the VenueFlow workspace.
+              </p>
+              <Link to="/register" className="mt-5 inline-block">
+                <Button variant="secondary" size="sm">
+                  Create Account
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {featuredEvents.map((event) => (
+                <Link
+                  key={event._id}
+                  to={`/events/${event._id}`}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-[#929DA7]/15 bg-[#292D32] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF4B32]/45"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#101113]">
+                    <img
+                      src={getEventCoverImage(event)}
+                      alt={event.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold uppercase tracking-wider text-[#FF4B32]">
+                          {event.category}
+                        </span>
+                        <span className="font-mono text-[#929DA7]">
+                          {event.availableSeats} left
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-[#F5F3EF] group-hover:text-[#FF4B32] transition-colors">
+                        {event.name}
+                      </h3>
+                      <div className="space-y-1 text-xs text-[#929DA7]">
+                        <p className="flex items-center gap-1.5">
+                          <CalendarDays className="h-3.5 w-3.5" />
+                          <span>{formatEventDate(event.date)}</span>
+                        </p>
+                        <p className="flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5" />
+                          <span>{event.venue}</span>
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-[#929DA7]/15 pt-4">
+                      <span className="font-display text-lg font-bold text-[#F5F3EF]">
+                        {event.ticketPrice === 0
+                          ? 'Free'
+                          : formatCurrency(event.ticketPrice)}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F5F3EF] group-hover:text-[#FF4B32]">
+                        Discover
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Event Categories */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#929DA7]">
+            Browse By Format
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Built for high-velocity event teams
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F3EF] sm:text-4xl">
+            Event Categories
           </h2>
-          <p className="mt-3 text-sm text-slate-400 sm:text-base">
-            Every tool you need to take an event from initial announcement to sold-out doors.
-          </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, description }) => (
-            <Card key={title} hover className="p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-500/25 bg-blue-500/10 text-blue-400">
-                <Icon className="h-5 w-5" />
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {CATEGORIES.map((cat) => (
+            <Link
+              key={cat.name}
+              to={`/events?category=${encodeURIComponent(cat.name)}`}
+              className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[#929DA7]/15 bg-[#101113]"
+            >
+              <img
+                src={CATEGORY_IMAGES[cat.name]}
+                alt={cat.name}
+                className="h-full w-full object-cover opacity-80 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-95"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#101113] via-[#101113]/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4">
+                <p className="font-display text-lg font-bold text-[#F5F3EF]">
+                  {cat.name}
+                </p>
+                <p className="mt-0.5 text-xs text-[#929DA7]">{cat.desc}</p>
               </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-white">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                {description}
-              </p>
-            </Card>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* Bottom CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-blue-500/25 bg-gradient-to-br from-[#0F172A] via-[#0B1120] to-[#0E1B38] px-6 py-14 text-center sm:px-12">
-          <div className="mx-auto max-w-2xl">
-            <CalendarCheck2 className="mx-auto h-10 w-10 text-blue-400" />
-            <h2 className="mt-4 font-display text-2xl font-bold text-white sm:text-3xl">
-              Ready to streamline your next event?
-            </h2>
-            <p className="mt-3 text-sm text-slate-300 sm:text-base">
-              Preview the organizer workspace or browse active events right now.
+      {/* How VenueFlow Works */}
+      <section
+        id="about"
+        className="border-t border-[#929DA7]/15 bg-[#101113]/60 py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF4B32]">
+              How It Works
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link to="/dashboard">
-                <Button variant="primary" size="lg">
-                  Open Dashboard
-                </Button>
-              </Link>
-              <Link to="/events">
-                <Button variant="outline" size="lg">
-                  Browse Events
-                </Button>
-              </Link>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F3EF] sm:text-4xl">
+              From stage announcement to sold-out doors.
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="border-t-2 border-[#929DA7]/20 pt-6 transition-colors hover:border-[#FF4B32]"
+              >
+                <span className="font-mono text-sm font-semibold text-[#FF4B32]">
+                  {step.num}
+                </span>
+                <h3 className="mt-3 font-display text-xl font-bold text-[#F5F3EF]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#929DA7]">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Organizer & Customer Benefits */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#929DA7]/15 bg-[#101113]">
+              <img
+                src={ORGANIZER_STAGE_IMAGE}
+                alt="Conference presenter on stage"
+                className="h-full w-full object-cover"
+              />
             </div>
+          </div>
+
+          <div className="space-y-8 lg:col-span-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF4B32]">
+                Built For Both Sides
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F5F3EF]">
+                Precision tools for organizers. Seamless booking for guests.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#929DA7]/15 bg-[#292D32] p-5">
+                <BarChart3 className="h-5 w-5 text-[#FF4B32]" />
+                <h3 className="mt-3 font-display text-base font-semibold text-[#F5F3EF]">
+                  For Organizers
+                </h3>
+                <ul className="mt-3 space-y-2 text-xs text-[#929DA7]">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>Live revenue & booking trends</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>Real-time capacity utilization</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>Active-booking deletion guard</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-[#929DA7]/15 bg-[#292D32] p-5">
+                <ShieldCheck className="h-5 w-5 text-[#FF4B32]" />
+                <h3 className="mt-3 font-display text-base font-semibold text-[#F5F3EF]">
+                  For Attendees
+                </h3>
+                <ul className="mt-3 space-y-2 text-xs text-[#929DA7]">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>Transactional seat reservation</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>Unique booking references</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF4B32]" />
+                    <span>One-click seat-restoring cancels</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#929DA7]/15 bg-[#292D32] px-8 py-12 sm:flex-row sm:items-center sm:px-12">
+          <div>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F5F3EF]">
+              Ready to take the <span className="text-[#FF4B32]">stage</span>?
+            </h2>
+            <p className="mt-2 text-sm text-[#929DA7]">
+              Explore live events or create your VenueFlow account in seconds.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link to="/events">
+              <Button variant="primary" size="lg">
+                Explore Events
+              </Button>
+            </Link>
+            <Link to="/register">
+              <Button variant="outline" size="lg">
+                Get Started
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

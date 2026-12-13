@@ -57,8 +57,8 @@ const CustomerHistoryTab = ({
             onClick={() => setFilter(opt.value)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               filter === opt.value
-                ? 'border-blue-500/40 bg-blue-600/20 text-blue-300'
-                : 'border-slate-800 bg-[#0B1120] text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                ? 'border-[#FF4B32]/45 bg-[#FF4B32]/15 text-[#FF7A66]'
+                : 'border-[#929DA7]/15 bg-[#17191C] text-[#929DA7] hover:border-[#929DA7]/25 hover:text-[#F5F3EF]'
             }`}
           >
             {opt.label}
@@ -91,7 +91,7 @@ const CustomerHistoryTab = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-800/80 bg-[#070B14]/60 text-xs uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-[#929DA7]/15 bg-[#101113]/60 text-xs uppercase tracking-wider text-[#929DA7]">
                 <tr>
                   <th className="px-5 py-3 font-medium">Reference</th>
                   <th className="px-4 py-3 font-medium">Event</th>
@@ -102,7 +102,7 @@ const CustomerHistoryTab = ({
                   <th className="px-5 py-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[#929DA7]/12">
                 {filtered.map((booking) => {
                   const category = categorize(booking);
                   const canCancel = category === 'upcoming';
@@ -110,23 +110,23 @@ const CustomerHistoryTab = ({
                   return (
                     <tr
                       key={booking._id}
-                      className="transition-colors hover:bg-slate-800/30"
+                      className="transition-colors hover:bg-white/[0.03]"
                     >
-                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-blue-400">
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs text-[#FF4B32]">
                         {booking.bookingReference}
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-white">
+                      <td className="px-4 py-3.5 font-medium text-[#F5F3EF]">
                         {booking.event?.name || 'Event Unavailable'}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-400">
+                      <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[#929DA7]">
                         {booking.event?.date
                           ? formatEventDate(booking.event.date)
                           : '—'}
                       </td>
-                      <td className="px-4 py-3.5 text-right text-slate-300">
+                      <td className="px-4 py-3.5 text-right text-[#C6CDD4]">
                         {formatNumber(booking.quantity)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium text-white">
+                      <td className="px-4 py-3.5 text-right font-medium text-[#F5F3EF]">
                         {booking.totalAmount === 0
                           ? 'Free'
                           : formatCurrency(booking.totalAmount)}
@@ -146,7 +146,7 @@ const CustomerHistoryTab = ({
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             to={`/bookings/${booking._id}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#070B14] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500/40 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2.5 py-1.5 text-xs font-medium text-[#F5F3EF] hover:border-[#FF4B32]/45 hover:text-[#F5F3EF]"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>View</span>

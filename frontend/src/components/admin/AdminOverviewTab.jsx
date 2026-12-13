@@ -43,9 +43,9 @@ const STATUS_COLORS = ['#10B981', '#F43F5E'];
 const UserGrowthTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0B1120] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-white">{label}</p>
-      <p className="mt-1 text-blue-400">
+    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#F5F3EF]">{label}</p>
+      <p className="mt-1 text-[#FF4B32]">
         New Users: <span className="font-semibold">{formatNumber(payload[0].value)}</span>
       </p>
     </div>
@@ -162,7 +162,7 @@ const AdminOverviewTab = () => {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#929DA7]">
           Platform-wide metrics aggregated live from MongoDB Atlas.
         </p>
         <Button
@@ -209,7 +209,7 @@ const AdminOverviewTab = () => {
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-32 animate-pulse rounded-2xl border border-slate-800/80 bg-[#0B1120] p-5"
+              className="h-32 animate-pulse rounded-2xl border border-[#929DA7]/15 bg-[#17191C] p-5"
             />
           ))}
         </div>
@@ -246,10 +246,10 @@ const AdminOverviewTab = () => {
         {/* User Growth */}
         <Card className="p-5 lg:col-span-2">
           <div className="mb-4">
-            <h2 className="font-display text-base font-semibold text-white">
+            <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
               User Growth
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#929DA7]">
               Daily new user registrations in selected range
             </p>
           </div>
@@ -271,24 +271,24 @@ const AdminOverviewTab = () => {
                 >
                   <defs>
                     <linearGradient id="userGrowthFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#38BDF8" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#929DA7" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#929DA7" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="#1E293B"
+                    stroke="#27272A"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="period"
-                    stroke="#64748B"
+                    stroke="#71717A"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#71717A"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
@@ -298,7 +298,7 @@ const AdminOverviewTab = () => {
                   <Area
                     type="monotone"
                     dataKey="newUsers"
-                    stroke="#38BDF8"
+                    stroke="#929DA7"
                     strokeWidth={2.25}
                     fill="url(#userGrowthFill)"
                   />
@@ -311,10 +311,10 @@ const AdminOverviewTab = () => {
         {/* Booking Status Distribution */}
         <Card className="p-5">
           <div className="mb-4">
-            <h2 className="font-display text-base font-semibold text-white">
+            <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
               Booking Status
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#929DA7]">
               Confirmed vs cancelled distribution
             </p>
           </div>
@@ -349,8 +349,8 @@ const AdminOverviewTab = () => {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0B1120',
-                        borderColor: '#334155',
+                        backgroundColor: '#17191C',
+                        borderColor: '#3F3F46',
                         borderRadius: '0.75rem',
                         fontSize: '12px',
                       }}
@@ -362,7 +362,7 @@ const AdminOverviewTab = () => {
                 {statusDistribution.map((entry, idx) => (
                   <span
                     key={entry.status}
-                    className="inline-flex items-center gap-1.5 capitalize text-slate-300"
+                    className="inline-flex items-center gap-1.5 capitalize text-[#C6CDD4]"
                   >
                     <span
                       className="h-2.5 w-2.5 rounded-full"
@@ -382,10 +382,10 @@ const AdminOverviewTab = () => {
       {/* Top Performing Events */}
       <Card className="p-5">
         <div className="mb-4">
-          <h2 className="font-display text-base font-semibold text-white">
+          <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
             Top-Performing Events
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#929DA7]">
             Highest confirmed booking revenue across the platform
           </p>
         </div>
@@ -412,12 +412,12 @@ const AdminOverviewTab = () => {
               >
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke="#1E293B"
+                  stroke="#27272A"
                   horizontal={false}
                 />
                 <XAxis
                   type="number"
-                  stroke="#64748B"
+                  stroke="#71717A"
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -427,7 +427,7 @@ const AdminOverviewTab = () => {
                   type="category"
                   dataKey="shortName"
                   width={130}
-                  stroke="#94A3B8"
+                  stroke="#A1A1AA"
                   fontSize={11}
                   tickLine={false}
                   axisLine={false}
@@ -435,15 +435,15 @@ const AdminOverviewTab = () => {
                 <Tooltip
                   formatter={(value) => [formatCurrency(value), 'Revenue']}
                   contentStyle={{
-                    backgroundColor: '#0B1120',
-                    borderColor: '#334155',
+                    backgroundColor: '#17191C',
+                    borderColor: '#3F3F46',
                     borderRadius: '0.75rem',
                     fontSize: '12px',
                   }}
                 />
                 <Bar
                   dataKey="revenue"
-                  fill="#3B82F6"
+                  fill="#FF4B32"
                   radius={[0, 6, 6, 0]}
                   barSize={22}
                 />

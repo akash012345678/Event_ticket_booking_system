@@ -8,7 +8,7 @@ import {
 } from '../utils/eventConstants';
 
 const INPUT_CLASS =
-  'mt-1.5 w-full rounded-xl border border-slate-700/80 bg-[#070B14] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20';
+  'mt-1.5 w-full rounded-xl border border-[#929DA7]/25 bg-[#101113] px-3.5 py-2.5 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25';
 
 const EventForm = ({
   initialValues = {},
@@ -114,7 +114,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-code"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Event Code
             </label>
@@ -134,7 +134,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-category"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Category
             </label>
@@ -157,7 +157,7 @@ const EventForm = ({
         <div>
           <label
             htmlFor="event-name"
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-[#C6CDD4]"
           >
             Event Name
           </label>
@@ -178,7 +178,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-venue"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Venue
             </label>
@@ -198,7 +198,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-date"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Date & Time
             </label>
@@ -217,7 +217,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-price"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Ticket Price (USD)
             </label>
@@ -237,7 +237,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-total-seats"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Total Seats
             </label>
@@ -257,7 +257,7 @@ const EventForm = ({
           <div>
             <label
               htmlFor="event-available-seats"
-              className="block text-xs font-medium text-slate-300"
+              className="block text-xs font-medium text-[#C6CDD4]"
             >
               Available Seats {mode === 'create' ? '(optional)' : ''}
             </label>
@@ -278,7 +278,7 @@ const EventForm = ({
         <div>
           <label
             htmlFor="event-image"
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-[#C6CDD4]"
           >
             Cover Image URL (optional)
           </label>
@@ -295,7 +295,7 @@ const EventForm = ({
         <div>
           <label
             htmlFor="event-description"
-            className="block text-xs font-medium text-slate-300"
+            className="block text-xs font-medium text-[#C6CDD4]"
           >
             Description
           </label>
@@ -312,7 +312,7 @@ const EventForm = ({
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800/80 pt-5">
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#929DA7]/15 pt-5">
           {onCancel && (
             <Button
               type="button"

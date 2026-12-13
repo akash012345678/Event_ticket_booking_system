@@ -71,10 +71,10 @@ const MyBookingsPage = () => {
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-white">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF]">
             My Bookings
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#929DA7]">
             View your ticket confirmations, booking references, and manage cancellations.
           </p>
         </div>
@@ -135,7 +135,7 @@ const MyBookingsPage = () => {
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="rounded-lg border border-slate-700 bg-[#070B14] px-2.5 py-1 font-mono text-xs font-medium text-blue-300">
+                      <span className="rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2.5 py-1 font-mono text-xs font-medium text-[#FF7A66]">
                         {booking.bookingReference}
                       </span>
                       <Badge variant={isConfirmed ? 'confirmed' : 'cancelled'}>
@@ -147,40 +147,40 @@ const MyBookingsPage = () => {
                       {event._id ? (
                         <Link
                           to={`/events/${event._id}`}
-                          className="font-display text-lg font-semibold text-white hover:text-blue-400 transition-colors"
+                          className="font-display text-lg font-semibold text-[#F5F3EF] hover:text-[#FF4B32] transition-colors"
                         >
                           {event.name || 'Untitled Event'}
                         </Link>
                       ) : (
-                        <h2 className="font-display text-lg font-semibold text-white">
+                        <h2 className="font-display text-lg font-semibold text-[#F5F3EF]">
                           Event Unavailable
                         </h2>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#929DA7]">
                       {event.date && (
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarDays className="h-3.5 w-3.5 text-blue-400" />
+                          <CalendarDays className="h-3.5 w-3.5 text-[#FF4B32]" />
                           <span>{formatEventDate(event.date)}</span>
                         </span>
                       )}
                       {event.venue && (
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-blue-400" />
+                          <MapPin className="h-3.5 w-3.5 text-[#FF4B32]" />
                           <span>{event.venue}</span>
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-row items-center justify-between gap-4 border-t border-slate-800/80 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
+                  <div className="flex flex-row items-center justify-between gap-4 border-t border-[#929DA7]/15 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
                     <div className="text-left sm:text-right">
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[#929DA7]">
                         {formatNumber(booking.quantity)}{' '}
                         {booking.quantity === 1 ? 'ticket' : 'tickets'}
                       </p>
-                      <p className="font-display text-xl font-bold text-white">
+                      <p className="font-display text-xl font-bold text-[#F5F3EF]">
                         {booking.totalAmount === 0
                           ? 'Free'
                           : formatCurrency(booking.totalAmount)}
@@ -190,7 +190,7 @@ const MyBookingsPage = () => {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={`/bookings/${booking._id}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#070B14] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-blue-500/40 hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#929DA7]/25 bg-[#101113] px-3 py-1.5 text-xs font-medium text-[#F5F3EF] transition hover:border-[#FF4B32]/45 hover:text-[#F5F3EF]"
                       >
                         <span>View Details</span>
                       </Link>

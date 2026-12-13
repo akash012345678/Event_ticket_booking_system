@@ -17,15 +17,15 @@ const TrendsTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0B1120] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-white">{label}</p>
+    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#F5F3EF]">{label}</p>
       <p className="mt-1 text-emerald-400">
         Confirmed: <span className="font-semibold">{formatNumber(row.confirmedBookings || 0)}</span>
       </p>
       <p className="text-rose-400">
         Cancelled: <span className="font-semibold">{formatNumber(row.cancelledBookings || 0)}</span>
       </p>
-      <p className="text-blue-400">
+      <p className="text-[#FF4B32]">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span>
       </p>
     </div>
@@ -50,10 +50,10 @@ const BookingTrendsChart = ({
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-base font-semibold text-white">
+          <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
             Booking Trends
           </h2>
-          <p className="text-xs text-slate-400 capitalize">
+          <p className="text-xs text-[#929DA7] capitalize">
             {granularity} confirmed & cancelled bookings
           </p>
         </div>
@@ -96,8 +96,8 @@ const BookingTrendsChart = ({
             >
               <defs>
                 <linearGradient id="confirmedFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#FF4B32" stopOpacity={0.35} />
+                  <stop offset="95%" stopColor="#FF4B32" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="cancelledFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#F43F5E" stopOpacity={0.25} />
@@ -106,18 +106,18 @@ const BookingTrendsChart = ({
               </defs>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#1E293B"
+                stroke="#27272A"
                 vertical={false}
               />
               <XAxis
                 dataKey="period"
-                stroke="#64748B"
+                stroke="#71717A"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                stroke="#64748B"
+                stroke="#71717A"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
@@ -127,7 +127,7 @@ const BookingTrendsChart = ({
               <Area
                 type="monotone"
                 dataKey="confirmedBookings"
-                stroke="#3B82F6"
+                stroke="#FF4B32"
                 strokeWidth={2.25}
                 fill="url(#confirmedFill)"
               />

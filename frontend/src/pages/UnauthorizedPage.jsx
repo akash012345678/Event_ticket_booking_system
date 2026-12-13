@@ -9,7 +9,7 @@ const UnauthorizedPage = () => {
   const homeTarget = isAuthenticated ? getDefaultRouteForRole(user?.role) : '/';
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#070B14] px-4 text-center">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#101113] px-4 text-center">
       <div
         className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-rose-600/10 blur-[110px]"
         aria-hidden="true"
@@ -21,10 +21,10 @@ const UnauthorizedPage = () => {
         <p className="font-display text-5xl font-extrabold tracking-tight text-rose-400">
           403
         </p>
-        <h1 className="mt-3 font-display text-2xl font-bold text-white">
+        <h1 className="mt-3 font-display text-2xl font-bold text-[#F5F3EF]">
           Access denied
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
+        <p className="mt-2 text-sm text-[#929DA7]">
           {user
             ? `Your current role (${user.role}) does not have permission to view this page.`
             : 'You do not have permission to access this resource.'}

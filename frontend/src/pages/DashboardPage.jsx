@@ -100,12 +100,12 @@ const DashboardPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF] sm:text-3xl">
               Organizer Analytics
             </h1>
             <Badge variant="confirmed">Live Data</Badge>
           </div>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#929DA7]">
             Real-time ticket sales, revenue, capacity utilization, and booking trends.
           </p>
         </div>

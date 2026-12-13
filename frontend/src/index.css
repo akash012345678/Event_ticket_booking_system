@@ -2,44 +2,67 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #070B14;
-  --color-navy-900: #0B1120;
-  --color-navy-850: #0F172A;
-  --color-navy-800: #131C31;
-  --color-navy-700: #1E293B;
-  --color-electric-500: #2563EB;
-  --color-electric-400: #3B82F6;
-  --color-electric-300: #60A5FA;
+  /* Core Brand Identity */
+  --color-charcoal: #17191C;
+  --color-obsidian: #101113;
+  --color-graphite: #292D32;
+  --color-graphite-light: #32373E;
+  --color-steel: #929DA7;
+  --color-muted: #777F87;
+  --color-paper: #F5F3EF;
+  --color-coral: #FF4B32;
+  --color-coral-hover: #E54029;
+}
+
+:root {
+  color-scheme: dark;
+  --vf-bg: #17191C;
+  --vf-deep: #101113;
+  --vf-surface: #292D32;
+  --vf-steel: #929DA7;
+  --vf-muted: #777F87;
+  --vf-text: #F5F3EF;
+  --vf-accent: #FF4B32;
+  --vf-border: rgba(146, 157, 167, 0.16);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background-color: var(--vf-bg);
+    color: var(--vf-text);
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--vf-bg);
+    color: var(--vf-text);
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 }
 
-/* Custom subtle scrollbars for dark navy UI */
+/* Subtle charcoal scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070B14;
+  background: #101113;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #292D32;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #777F87;
 }

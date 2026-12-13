@@ -114,9 +114,9 @@ const AdminEventsTab = () => {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800/80 bg-[#0B1120]/80 p-4 md:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#929DA7]/15 bg-[#17191C]/80 p-4 md:grid-cols-2 lg:grid-cols-5">
         <div className="relative lg:col-span-2">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
           <input
             type="text"
             value={search}
@@ -125,7 +125,7 @@ const AdminEventsTab = () => {
               setPage(1);
             }}
             placeholder="Search name, code, or venue..."
-            className="w-full rounded-lg border border-slate-700 bg-[#070B14] py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#929DA7]/25 bg-[#101113] py-2 pl-9 pr-3 text-sm text-[#F5F3EF] placeholder-[#777F87] focus:border-[#FF4B32] focus:outline-none"
           />
         </div>
 
@@ -135,7 +135,7 @@ const AdminEventsTab = () => {
             setCategory(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-700 bg-[#070B14] px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+          className="rounded-lg border border-[#929DA7]/25 bg-[#101113] px-3 py-2 text-sm text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
         >
           <option value="">All Categories</option>
           {EVENT_CATEGORIES.map((cat) => (
@@ -151,7 +151,7 @@ const AdminEventsTab = () => {
             setOrganizerId(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-700 bg-[#070B14] px-3 py-2 text-sm text-slate-200 focus:border-blue-500 focus:outline-none"
+          className="rounded-lg border border-[#929DA7]/25 bg-[#101113] px-3 py-2 text-sm text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
         >
           <option value="">All Organizers</option>
           {organizers.map((org) => (
@@ -170,7 +170,7 @@ const AdminEventsTab = () => {
               setPage(1);
             }}
             aria-label="Start date"
-            className="w-full rounded-lg border border-slate-700 bg-[#070B14] px-2 py-2 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2 py-2 text-xs text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
           />
           <input
             type="date"
@@ -180,7 +180,7 @@ const AdminEventsTab = () => {
               setPage(1);
             }}
             aria-label="End date"
-            className="w-full rounded-lg border border-slate-700 bg-[#070B14] px-2 py-2 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2 py-2 text-xs text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
           />
         </div>
       </div>
@@ -222,7 +222,7 @@ const AdminEventsTab = () => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-800/80 bg-[#070B14]/60 text-xs uppercase tracking-wider text-slate-400">
+                <thead className="border-b border-[#929DA7]/15 bg-[#101113]/60 text-xs uppercase tracking-wider text-[#929DA7]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Event</th>
                     <th className="px-4 py-3 font-medium">Organizer</th>
@@ -233,21 +233,21 @@ const AdminEventsTab = () => {
                     <th className="px-5 py-3 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70">
+                <tbody className="divide-y divide-[#929DA7]/12">
                   {events.map((evt) => (
                     <tr
                       key={evt._id}
-                      className="transition-colors hover:bg-slate-800/30"
+                      className="transition-colors hover:bg-white/[0.03]"
                     >
                       <td className="px-5 py-3.5">
-                        <p className="font-medium text-white">{evt.name}</p>
-                        <p className="text-xs text-slate-400">
+                        <p className="font-medium text-[#F5F3EF]">{evt.name}</p>
+                        <p className="text-xs text-[#929DA7]">
                           {evt.category} · {formatEventDate(evt.date)}
                         </p>
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="text-slate-200">{evt.organizer?.name}</p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-[#F5F3EF]">{evt.organizer?.name}</p>
+                        <p className="text-xs text-[#929DA7]">
                           {evt.organizer?.email}
                         </p>
                       </td>
@@ -258,14 +258,14 @@ const AdminEventsTab = () => {
                           {evt.status}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3.5 text-right text-slate-300">
+                      <td className="px-4 py-3.5 text-right text-[#C6CDD4]">
                         {formatNumber(evt.ticketsSold)} /{' '}
                         {formatNumber(evt.totalSeats)}{' '}
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-[#777F87]">
                           ({evt.capacityUtilization}%)
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-right text-slate-300">
+                      <td className="px-4 py-3.5 text-right text-[#C6CDD4]">
                         {formatNumber(evt.confirmedBookings)}
                         {evt.cancelledBookings > 0 && (
                           <span className="ml-1 text-xs text-rose-400">
@@ -273,14 +273,14 @@ const AdminEventsTab = () => {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium text-white">
+                      <td className="px-4 py-3.5 text-right font-medium text-[#F5F3EF]">
                         {formatCurrency(evt.revenue)}
                       </td>
                       <td className="px-5 py-3.5">
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             to={`/events/${evt._id}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#070B14] px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500/40 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2.5 py-1.5 text-xs font-medium text-[#F5F3EF] hover:border-[#FF4B32]/45 hover:text-[#F5F3EF]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                             <span>View</span>
@@ -301,7 +301,7 @@ const AdminEventsTab = () => {
               </table>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 px-5 py-3.5 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#929DA7]/15 px-5 py-3.5 text-xs text-[#929DA7]">
               <span>
                 Showing page {pagination.page} of {pagination.totalPages} (
                 {formatNumber(pagination.total)} events)

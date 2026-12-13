@@ -16,7 +16,7 @@ const AnalyticsKpiGrid = ({ kpis, loading = false }) => {
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-32 animate-pulse rounded-2xl border border-slate-800/80 bg-[#0B1120] p-5"
+            className="h-32 animate-pulse rounded-2xl border border-[#929DA7]/15 bg-[#17191C] p-5"
           />
         ))}
       </section>

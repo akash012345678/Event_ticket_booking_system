@@ -17,12 +17,12 @@ const CapacityTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-slate-700 bg-[#0B1120] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-white">{row.name}</p>
-      <p className="mt-1 text-blue-400">
+    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#F5F3EF]">{row.name}</p>
+      <p className="mt-1 text-[#FF4B32]">
         Utilization: <span className="font-semibold">{row.capacityUtilization}%</span>
       </p>
-      <p className="text-slate-300">
+      <p className="text-[#C6CDD4]">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span> /{' '}
         {formatNumber(row.totalCapacity || 0)}
       </p>
@@ -39,10 +39,10 @@ const CapacityUtilizationChart = ({ events = [], loading = false }) => {
   return (
     <Card className="p-5">
       <div className="mb-4">
-        <h2 className="font-display text-base font-semibold text-white">
+        <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
           Capacity Utilization
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#929DA7]">
           Percentage of total seats sold per event (0–100%)
         </p>
       </div>
@@ -65,13 +65,13 @@ const CapacityUtilizationChart = ({ events = [], loading = false }) => {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="#1E293B"
+                stroke="#27272A"
                 horizontal={false}
               />
               <XAxis
                 type="number"
                 domain={[0, 100]}
-                stroke="#64748B"
+                stroke="#71717A"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
@@ -81,7 +81,7 @@ const CapacityUtilizationChart = ({ events = [], loading = false }) => {
                 type="category"
                 dataKey="shortName"
                 width={120}
-                stroke="#94A3B8"
+                stroke="#A1A1AA"
                 fontSize={11}
                 tickLine={false}
                 axisLine={false}
@@ -89,7 +89,7 @@ const CapacityUtilizationChart = ({ events = [], loading = false }) => {
               <Tooltip content={<CapacityTooltip />} />
               <Bar
                 dataKey="capacityUtilization"
-                fill="#2563EB"
+                fill="#E54029"
                 radius={[0, 6, 6, 0]}
                 barSize={20}
               />

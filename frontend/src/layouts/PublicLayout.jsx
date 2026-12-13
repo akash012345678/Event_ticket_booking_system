@@ -15,7 +15,7 @@ const PublicLayout = () => {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
-      isActive ? 'text-blue-400' : 'text-slate-300 hover:text-white'
+      isActive ? 'text-[#FF4B32]' : 'text-[#929DA7] hover:text-[#F5F3EF]'
     }`;
 
   const handleLogout = async () => {
@@ -25,27 +25,24 @@ const PublicLayout = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070B14] text-slate-100">
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/85 backdrop-blur-md">
+    <div className="flex min-h-screen flex-col bg-[#17191C] text-[#F5F3EF]">
+      <header className="sticky top-0 z-40 border-b border-[#929DA7]/15 bg-[#17191C]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
           <nav className="hidden items-center gap-8 md:flex">
-            <a
-              href="/#features"
-              className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
-            >
-              Features
-            </a>
-            <NavLink to="/events" className={navLinkClass}>
-              Events
+            <NavLink to="/" end className={navLinkClass}>
+              Home
             </NavLink>
-            {isAuthenticated &&
-              (user?.role === 'organizer' || user?.role === 'admin') && (
-                <NavLink to="/dashboard" className={navLinkClass}>
-                  Organizer Dashboard
-                </NavLink>
-              )}
+            <NavLink to="/events" className={navLinkClass}>
+              Explore Events
+            </NavLink>
+            <a
+              href="/#about"
+              className="text-sm font-medium text-[#929DA7] transition-colors hover:text-[#F5F3EF]"
+            >
+              About
+            </a>
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
@@ -80,7 +77,7 @@ const PublicLayout = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-slate-800 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-[#929DA7] hover:bg-[#292D32] hover:text-[#F5F3EF] md:hidden cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -88,22 +85,29 @@ const PublicLayout = () => {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-800 bg-[#0B1120] px-4 py-4 md:hidden">
+          <div className="border-t border-[#929DA7]/15 bg-[#101113] px-4 py-4 md:hidden">
             <div className="flex flex-col space-y-3">
-              <a
-                href="/#features"
+              <Link
+                to="/"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-slate-300 hover:text-white"
+                className="text-sm font-medium text-[#F5F3EF]"
               >
-                Features
-              </a>
+                Home
+              </Link>
               <Link
                 to="/events"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-slate-300 hover:text-white"
+                className="text-sm font-medium text-[#929DA7] hover:text-[#F5F3EF]"
               >
-                Events
+                Explore Events
               </Link>
+              <a
+                href="/#about"
+                onClick={() => setMobileOpen(false)}
+                className="text-sm font-medium text-[#929DA7] hover:text-[#F5F3EF]"
+              >
+                About
+              </a>
               {isAuthenticated && user ? (
                 <div className="flex gap-3 pt-2">
                   <Link
@@ -155,17 +159,34 @@ const PublicLayout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-800/80 bg-[#070B14] py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-400 sm:flex-row sm:px-6 lg:px-8">
-          <BrandLogo size="sm" />
-          <p>© {CURRENT_YEAR} VenueFlow. Event Management & Ticket Booking Platform.</p>
-          <div className="flex items-center gap-6">
-            <Link to="/events" className="hover:text-white transition-colors">
-              Events
+      <footer className="border-t border-[#929DA7]/15 bg-[#101113] py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
+          <div className="space-y-3">
+            <BrandLogo size="sm" />
+            <p className="max-w-xs text-sm text-[#777F87]">
+              Modern event operations and transactional ticket booking built for
+              live stages, conferences, and communities.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 text-sm text-[#929DA7]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#F5F3EF]">
+              Platform
+            </p>
+            <Link to="/events" className="hover:text-[#FF4B32] transition-colors">
+              Explore Events
             </Link>
-            <Link to="/login" className="hover:text-white transition-colors">
+            <Link to="/register" className="hover:text-[#FF4B32] transition-colors">
+              Create Account
+            </Link>
+            <Link to="/login" className="hover:text-[#FF4B32] transition-colors">
               Sign In
             </Link>
+          </div>
+          <div className="flex flex-col justify-between gap-2 text-sm text-[#777F87] sm:items-end">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#F5F3EF]">
+              VenueFlow
+            </p>
+            <p>© {CURRENT_YEAR} VenueFlow. All rights reserved.</p>
           </div>
         </div>
       </footer>
