@@ -126,14 +126,14 @@ const EventDetailsPage = () => {
       <div className="mx-auto max-w-4xl space-y-4">
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 text-sm text-[#929DA7] hover:text-[#F5F3EF]"
+          className="inline-flex items-center gap-2 text-sm text-[#777777] hover:text-[#101113]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Events</span>
         </Link>
         <Card className="p-8 text-center">
-          <AlertCircle className="mx-auto h-8 w-8 text-rose-400" />
-          <p className="mt-3 text-sm text-rose-200">{error}</p>
+          <AlertCircle className="mx-auto h-8 w-8 text-rose-600" />
+          <p className="mt-3 text-sm text-rose-800">{error}</p>
           <Button variant="secondary" size="sm" onClick={loadEvent} className="mt-4">
             Retry
           </Button>
@@ -165,7 +165,7 @@ const EventDetailsPage = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#929DA7] hover:text-[#F5F3EF] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#777777] hover:text-[#101113] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Events</span>
@@ -182,7 +182,7 @@ const EventDetailsPage = () => {
             <button
               type="button"
               onClick={() => setDeleteModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-100 cursor-pointer"
             >
               <Trash2 className="h-4 w-4" />
               <span>Delete</span>
@@ -194,15 +194,15 @@ const EventDetailsPage = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+          className="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
       <Card className="overflow-hidden">
-        <div className="h-64 w-full overflow-hidden border-b border-[#929DA7]/15 bg-[#101113] sm:h-80">
+        <div className="h-64 w-full overflow-hidden border-b border-[#DADADA] bg-[#F3F3F1] sm:h-80">
           <img
             src={getEventCoverImage(event)}
             alt={event.name}
@@ -213,14 +213,14 @@ const EventDetailsPage = () => {
         <div className="p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="rounded-lg border border-[#FF4B32]/30 bg-[#FF4B32]/12 px-3 py-1 text-xs font-medium text-[#FF7A66]">
+              <span className="rounded-lg border border-[#FF4B32]/30 bg-[#FF4B32]/10 px-3 py-1 text-xs font-medium text-[#E54029]">
                 {event.category}
               </span>
-              <span className="rounded-lg border border-[#929DA7]/25 bg-[#101113] px-2.5 py-1 font-mono text-xs text-[#C6CDD4]">
+              <span className="rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-2.5 py-1 font-mono text-xs text-[#3F4145]">
                 {event.eventCode}
               </span>
             </div>
-            <p className="font-display text-2xl font-bold text-[#F5F3EF]">
+            <p className="font-display text-2xl font-bold text-[#101113]">
               {event.ticketPrice === 0
                 ? 'Free'
                 : formatCurrency(event.ticketPrice)}
@@ -228,60 +228,60 @@ const EventDetailsPage = () => {
           </div>
 
           <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#F5F3EF]">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[#101113]">
               {event.name}
             </h1>
-            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[#C6CDD4]">
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[#3F4145]">
               {event.description}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 border-t border-[#929DA7]/15 pt-6 sm:grid-cols-3">
-            <div className="rounded-xl border border-[#929DA7]/15 bg-[#101113]/70 p-4">
-              <p className="flex items-center gap-2 text-xs text-[#929DA7]">
+          <div className="grid grid-cols-1 gap-4 border-t border-[#DADADA] pt-6 sm:grid-cols-3">
+            <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-4">
+              <p className="flex items-center gap-2 text-xs text-[#777777]">
                 <CalendarDays className="h-4 w-4 text-[#FF4B32]" />
                 <span>Date & Time</span>
               </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F3EF]">
+              <p className="mt-1.5 text-sm font-medium text-[#101113]">
                 {formatEventDate(event.date)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#929DA7]/15 bg-[#101113]/70 p-4">
-              <p className="flex items-center gap-2 text-xs text-[#929DA7]">
+            <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-4">
+              <p className="flex items-center gap-2 text-xs text-[#777777]">
                 <MapPin className="h-4 w-4 text-[#FF4B32]" />
                 <span>Venue</span>
               </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F3EF]">
+              <p className="mt-1.5 text-sm font-medium text-[#101113]">
                 {event.venue}
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#929DA7]/15 bg-[#101113]/70 p-4">
-              <p className="flex items-center gap-2 text-xs text-[#929DA7]">
+            <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-4">
+              <p className="flex items-center gap-2 text-xs text-[#777777]">
                 <User className="h-4 w-4 text-[#FF4B32]" />
                 <span>Organizer</span>
               </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F5F3EF]">
+              <p className="mt-1.5 text-sm font-medium text-[#101113]">
                 {organizerName}
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#929DA7]/15 bg-[#101113]/70 p-5">
+          <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-5">
             <div className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-2 font-medium text-[#F5F3EF]">
+              <span className="flex items-center gap-2 font-medium text-[#101113]">
                 <Ticket className="h-4 w-4 text-[#FF4B32]" />
                 <span>Seat Availability</span>
               </span>
-              <span className="text-[#C6CDD4]">
-                <strong className="text-[#F5F3EF]">
+              <span className="text-[#3F4145]">
+                <strong className="text-[#101113]">
                   {formatNumber(event.availableSeats)}
                 </strong>{' '}
                 / {formatNumber(event.totalSeats)} available
               </span>
             </div>
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#17191C]">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F3F3F1]">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#FF4B32] to-[#FF7A66]"
                 style={{ width: `${pct}%` }}
@@ -289,12 +289,12 @@ const EventDetailsPage = () => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#929DA7]/15 bg-[#101113]/70 p-5 space-y-4">
+          <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-semibold text-[#F5F3EF]">
+              <h2 className="font-display text-lg font-semibold text-[#101113]">
                 Reserve Tickets
               </h2>
-              <span className="text-sm text-[#929DA7]">
+              <span className="text-sm text-[#777777]">
                 {event.ticketPrice === 0
                   ? 'Free admission'
                   : `${formatCurrency(event.ticketPrice)} per ticket`}
@@ -304,15 +304,15 @@ const EventDetailsPage = () => {
             {confirmedBooking && (
               <div
                 role="status"
-                className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-100 space-y-2"
+                className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 space-y-2"
               >
-                <div className="flex items-center gap-2 font-semibold text-emerald-300">
+                <div className="flex items-center gap-2 font-semibold text-emerald-700">
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>Booking Confirmed!</span>
                 </div>
-                <p className="text-xs text-emerald-100/90">
+                <p className="text-xs text-emerald-900">
                   Reference:{' '}
-                  <span className="rounded border border-emerald-500/30 bg-emerald-950/50 px-1.5 py-0.5 font-mono font-semibold text-emerald-200">
+                  <span className="rounded border border-emerald-200 bg-emerald-100 px-1.5 py-0.5 font-mono font-semibold text-emerald-800">
                     {confirmedBooking.bookingReference}
                   </span>{' '}
                   · {confirmedBooking.quantity}{' '}
@@ -323,7 +323,7 @@ const EventDetailsPage = () => {
                 </p>
                 <Link
                   to="/bookings"
-                  className="inline-block text-xs font-medium text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                  className="inline-block text-xs font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-800"
                 >
                   View in My Bookings
                 </Link>
@@ -333,24 +333,24 @@ const EventDetailsPage = () => {
             {bookingError && (
               <div
                 role="alert"
-                className="flex items-center gap-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200"
+                className="flex items-center gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800"
               >
-                <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
                 <span>{bookingError}</span>
               </div>
             )}
 
             {isPastEvent ? (
-              <p className="text-sm text-[#929DA7]">
+              <p className="text-sm text-[#777777]">
                 This event has already taken place. Ticket booking is closed.
               </p>
             ) : isSoldOut ? (
-              <p className="text-sm font-medium text-amber-300">
+              <p className="text-sm font-medium text-amber-700">
                 This event is currently sold out.
               </p>
             ) : !isAuthenticated ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-[#929DA7]">
+                <p className="text-sm text-[#777777]">
                   Sign in as an attendee to reserve tickets for this event.
                 </p>
                 <Link to="/login">
@@ -358,9 +358,9 @@ const EventDetailsPage = () => {
                 </Link>
               </div>
             ) : !isAttendee ? (
-              <p className="text-sm text-[#929DA7]">
+              <p className="text-sm text-[#777777]">
                 Ticket booking is available for attendee accounts. You are currently signed in as{' '}
-                <span className="font-medium text-[#F5F3EF]">{user.role}</span>.
+                <span className="font-medium text-[#101113]">{user.role}</span>.
               </p>
             ) : (
               <form onSubmit={handleBooking} className="space-y-4">
@@ -368,18 +368,18 @@ const EventDetailsPage = () => {
                   <div>
                     <label
                       htmlFor="ticket-quantity"
-                      className="block text-xs font-medium text-[#929DA7]"
+                      className="block text-xs font-medium text-[#777777]"
                     >
                       Ticket Quantity
                     </label>
-                    <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#929DA7]/25 bg-[#17191C]">
+                    <div className="mt-1.5 inline-flex items-center rounded-lg border border-[#DADADA] bg-[#F3F3F1]">
                       <button
                         type="button"
                         onClick={() =>
                           setQuantity((prev) => Math.max(1, prev - 1))
                         }
                         disabled={clampedQuantity <= 1 || bookingLoading}
-                        className="p-2 text-[#C6CDD4] hover:text-[#F5F3EF] disabled:opacity-40 cursor-pointer"
+                        className="p-2 text-[#3F4145] hover:text-[#101113] disabled:opacity-40 cursor-pointer"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="h-4 w-4" />
@@ -400,7 +400,7 @@ const EventDetailsPage = () => {
                             );
                           }
                         }}
-                        className="w-16 bg-transparent text-center text-sm font-semibold text-[#F5F3EF] focus:outline-none"
+                        className="w-16 bg-transparent text-center text-sm font-semibold text-[#101113] focus:outline-none"
                       />
                       <button
                         type="button"
@@ -412,7 +412,7 @@ const EventDetailsPage = () => {
                         disabled={
                           clampedQuantity >= event.availableSeats || bookingLoading
                         }
-                        className="p-2 text-[#C6CDD4] hover:text-[#F5F3EF] disabled:opacity-40 cursor-pointer"
+                        className="p-2 text-[#3F4145] hover:text-[#101113] disabled:opacity-40 cursor-pointer"
                         aria-label="Increase quantity"
                       >
                         <Plus className="h-4 w-4" />
@@ -421,8 +421,8 @@ const EventDetailsPage = () => {
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <p className="text-xs text-[#929DA7]">Total Amount</p>
-                    <p className="font-display text-2xl font-bold text-[#F5F3EF]">
+                    <p className="text-xs text-[#777777]">Total Amount</p>
+                    <p className="font-display text-2xl font-bold text-[#101113]">
                       {estimatedTotal === 0
                         ? 'Free'
                         : formatCurrency(estimatedTotal)}

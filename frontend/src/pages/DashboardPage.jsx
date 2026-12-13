@@ -100,12 +100,12 @@ const DashboardPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl">
               Organizer Analytics
             </h1>
             <Badge variant="confirmed">Live Data</Badge>
           </div>
-          <p className="mt-1 text-sm text-[#929DA7]">
+          <p className="mt-1 text-sm text-[#777777]">
             Real-time ticket sales, revenue, capacity utilization, and booking trends.
           </p>
         </div>
@@ -144,10 +144,10 @@ const DashboardPage = () => {
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
         >
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
             <span>{error}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={loadAnalytics}>

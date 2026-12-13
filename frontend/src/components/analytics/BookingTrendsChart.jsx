@@ -17,12 +17,12 @@ const TrendsTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#F5F3EF]">{label}</p>
-      <p className="mt-1 text-emerald-400">
+    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#101113]">{label}</p>
+      <p className="mt-1 text-emerald-600">
         Confirmed: <span className="font-semibold">{formatNumber(row.confirmedBookings || 0)}</span>
       </p>
-      <p className="text-rose-400">
+      <p className="text-rose-600">
         Cancelled: <span className="font-semibold">{formatNumber(row.cancelledBookings || 0)}</span>
       </p>
       <p className="text-[#FF4B32]">
@@ -50,20 +50,20 @@ const BookingTrendsChart = ({
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
+          <h2 className="font-display text-base font-semibold text-[#101113]">
             Booking Trends
           </h2>
-          <p className="text-xs text-[#929DA7] capitalize">
+          <p className="text-xs text-[#777777] capitalize">
             {granularity} confirmed & cancelled bookings
           </p>
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-emerald-300">
+          <span className="inline-flex items-center gap-1.5 text-emerald-700">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Confirmed: {formatNumber(confirmedCount)}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-rose-300">
+          <span className="inline-flex items-center gap-1.5 text-rose-700">
             <span className="h-2 w-2 rounded-full bg-rose-400" />
             Cancelled: {formatNumber(cancelledCount)}
           </span>

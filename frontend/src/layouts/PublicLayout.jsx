@@ -15,7 +15,7 @@ const PublicLayout = () => {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
-      isActive ? 'text-[#FF4B32]' : 'text-[#929DA7] hover:text-[#F5F3EF]'
+      isActive ? 'text-[#FF4B32]' : 'text-[#777777] hover:text-[#101113]'
     }`;
 
   const handleLogout = async () => {
@@ -25,8 +25,8 @@ const PublicLayout = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#17191C] text-[#F5F3EF]">
-      <header className="sticky top-0 z-40 border-b border-[#929DA7]/15 bg-[#17191C]/95 backdrop-blur-md">
+    <div className="flex min-h-screen flex-col bg-[#F3F3F1] text-[#101113]">
+      <header className="sticky top-0 z-40 border-b border-[#DADADA] bg-[#F3F3F1]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
@@ -39,7 +39,7 @@ const PublicLayout = () => {
             </NavLink>
             <a
               href="/#about"
-              className="text-sm font-medium text-[#929DA7] transition-colors hover:text-[#F5F3EF]"
+              className="text-sm font-medium text-[#777777] transition-colors hover:text-[#101113]"
             >
               About
             </a>
@@ -77,7 +77,7 @@ const PublicLayout = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-[#929DA7] hover:bg-[#292D32] hover:text-[#F5F3EF] md:hidden cursor-pointer"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-[#101113] hover:bg-[#101113]/5 md:hidden cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -85,26 +85,26 @@ const PublicLayout = () => {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-[#929DA7]/15 bg-[#101113] px-4 py-4 md:hidden">
+          <div className="border-t border-[#DADADA] bg-[#FFFFFF] px-4 py-4 md:hidden">
             <div className="flex flex-col space-y-3">
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#F5F3EF]"
+                className="text-sm font-semibold text-[#101113]"
               >
                 Home
               </Link>
               <Link
                 to="/events"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#929DA7] hover:text-[#F5F3EF]"
+                className="text-sm font-medium text-[#777777] hover:text-[#101113]"
               >
                 Explore Events
               </Link>
               <a
                 href="/#about"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-[#929DA7] hover:text-[#F5F3EF]"
+                className="text-sm font-medium text-[#777777] hover:text-[#101113]"
               >
                 About
               </a>
@@ -159,31 +159,31 @@ const PublicLayout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-[#929DA7]/15 bg-[#101113] py-12">
+      <footer className="border-t border-[#DADADA] bg-[#FFFFFF] py-14">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
           <div className="space-y-3">
             <BrandLogo size="sm" />
-            <p className="max-w-xs text-sm text-[#777F87]">
-              Modern event operations and transactional ticket booking built for
-              live stages, conferences, and communities.
+            <p className="max-w-xs text-sm text-[#777777]">
+              Event technology and transactional ticket booking built for bold
+              stages, summits, and live experiences.
             </p>
           </div>
-          <div className="flex flex-col gap-2 text-sm text-[#929DA7]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F5F3EF]">
-              Platform
+          <div className="flex flex-col gap-2 text-sm text-[#777777]">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#101113]">
+              Explore
             </p>
             <Link to="/events" className="hover:text-[#FF4B32] transition-colors">
               Explore Events
             </Link>
             <Link to="/register" className="hover:text-[#FF4B32] transition-colors">
-              Create Account
+              Get Started
             </Link>
             <Link to="/login" className="hover:text-[#FF4B32] transition-colors">
               Sign In
             </Link>
           </div>
-          <div className="flex flex-col justify-between gap-2 text-sm text-[#777F87] sm:items-end">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F5F3EF]">
+          <div className="flex flex-col justify-between gap-2 text-sm text-[#777777] sm:items-end">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#101113]">
               VenueFlow
             </p>
             <p>© {CURRENT_YEAR} VenueFlow. All rights reserved.</p>

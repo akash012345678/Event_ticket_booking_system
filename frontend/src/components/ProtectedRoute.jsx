@@ -8,9 +8,9 @@ const ProtectedRoute = ({ allowedRoles, children }) => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#101113] text-[#C6CDD4]">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F3F3F1] text-[#3F4145]">
         <Loader2 className="h-8 w-8 animate-spin text-[#FF4B32]" />
-        <p className="mt-3 text-sm text-[#929DA7]">Verifying session...</p>
+        <p className="mt-3 text-sm text-[#777777]">Verifying session...</p>
       </div>
     );
   }

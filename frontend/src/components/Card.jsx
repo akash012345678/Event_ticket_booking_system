@@ -1,9 +1,9 @@
 const Card = ({ children, className = '', hover = false }) => {
   return (
     <div
-      className={`rounded-xl border border-[#929DA7]/15 bg-[#292D32] ${
+      className={`rounded-xl border border-[#DADADA] bg-[#FFFFFF] ${
         hover
-          ? 'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF4B32]/45'
+          ? 'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#101113]'
           : ''
       } ${className}`}
     >

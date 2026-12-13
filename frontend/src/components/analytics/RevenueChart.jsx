@@ -17,12 +17,12 @@ const RevenueTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#F5F3EF]">{label}</p>
+    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#101113]">{label}</p>
       <p className="mt-1 text-[#FF4B32]">
         Revenue: <span className="font-semibold">{formatCurrency(row.revenue || 0)}</span>
       </p>
-      <p className="text-[#C6CDD4]">
+      <p className="text-[#3F4145]">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span>
       </p>
     </div>
@@ -39,15 +39,15 @@ const RevenueChart = ({
     <Card className="p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
+          <h2 className="font-display text-base font-semibold text-[#101113]">
             Revenue Over Time
           </h2>
-          <p className="text-xs text-[#929DA7] capitalize">
+          <p className="text-xs text-[#777777] capitalize">
             {granularity} confirmed booking revenue
           </p>
         </div>
         {totals && (
-          <span className="rounded-lg border border-[#FF4B32]/30 bg-[#FF4B32]/12 px-2.5 py-1 text-xs font-semibold text-[#FF7A66]">
+          <span className="rounded-lg border border-[#FF4B32]/30 bg-[#FF4B32]/10 px-2.5 py-1 text-xs font-semibold text-[#E54029]">
             Total: {formatCurrency(totals.revenue || 0)}
           </span>
         )}

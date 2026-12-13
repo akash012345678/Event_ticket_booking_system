@@ -17,12 +17,12 @@ const CapacityTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   const row = payload[0]?.payload || {};
   return (
-    <div className="rounded-xl border border-[#929DA7]/25 bg-[#17191C] px-3.5 py-2.5 text-xs shadow-xl">
-      <p className="font-semibold text-[#F5F3EF]">{row.name}</p>
+    <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3.5 py-2.5 text-xs shadow-xl">
+      <p className="font-semibold text-[#101113]">{row.name}</p>
       <p className="mt-1 text-[#FF4B32]">
         Utilization: <span className="font-semibold">{row.capacityUtilization}%</span>
       </p>
-      <p className="text-[#C6CDD4]">
+      <p className="text-[#3F4145]">
         Tickets Sold: <span className="font-semibold">{formatNumber(row.ticketsSold || 0)}</span> /{' '}
         {formatNumber(row.totalCapacity || 0)}
       </p>
@@ -39,10 +39,10 @@ const CapacityUtilizationChart = ({ events = [], loading = false }) => {
   return (
     <Card className="p-5">
       <div className="mb-4">
-        <h2 className="font-display text-base font-semibold text-[#F5F3EF]">
+        <h2 className="font-display text-base font-semibold text-[#101113]">
           Capacity Utilization
         </h2>
-        <p className="text-xs text-[#929DA7]">
+        <p className="text-xs text-[#777777]">
           Percentage of total seats sold per event (0–100%)
         </p>
       </div>

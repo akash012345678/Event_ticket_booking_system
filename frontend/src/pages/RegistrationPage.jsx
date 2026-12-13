@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, Building2, Loader2, Lock, Mail, User } from 'lucide-react';
+import heroStage3d from '../assets/hero-stage-3d.jpg';
 import BrandLogo from '../components/BrandLogo';
 import Button from '../components/Button';
 import { useAuth } from '../hooks/useAuth';
-import { AUTH_SIDE_IMAGE } from '../utils/categoryImages';
 import {
   getApiErrorMessage,
   getDefaultRouteForRole,
@@ -66,17 +66,16 @@ const RegistrationPage = () => {
   };
 
   return (
-    <div className="grid min-h-screen grid-cols-1 bg-[#17191C] text-[#F5F3EF] lg:grid-cols-12">
-      {/* Left Form Panel */}
+    <div className="grid min-h-screen grid-cols-1 bg-[#F3F3F1] text-[#101113] lg:grid-cols-12">
       <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:col-span-6 lg:px-16">
-        <div className="mx-auto w-full max-w-md space-y-7">
+        <div className="mx-auto w-full max-w-md space-y-6 rounded-2xl border border-[#DADADA] bg-[#FFFFFF] p-8">
           <BrandLogo />
 
           <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight text-[#F5F3EF]">
-              Create your account
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[#101113]">
+              Create your <span className="text-[#FF4B32]">account.</span>
             </h1>
-            <p className="mt-2 text-sm text-[#929DA7]">
+            <p className="mt-2 text-sm text-[#777777]">
               Join VenueFlow to discover events and reserve tickets instantly.
             </p>
           </div>
@@ -84,9 +83,9 @@ const RegistrationPage = () => {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-lg border border-rose-500/35 bg-rose-500/10 p-3.5 text-xs leading-relaxed text-rose-200"
+              className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3.5 text-xs leading-relaxed text-rose-700"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <span>{error}</span>
             </div>
           )}
@@ -95,12 +94,12 @@ const RegistrationPage = () => {
             <div>
               <label
                 htmlFor="reg-name"
-                className="block text-xs font-medium uppercase tracking-wider text-[#929DA7]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#101113]"
               >
                 Full name
               </label>
               <div className="relative mt-1.5">
-                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
+                <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
                 <input
                   id="reg-name"
                   type="text"
@@ -110,7 +109,7 @@ const RegistrationPage = () => {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Alex Mercer"
-                  className="w-full rounded-lg border border-[#929DA7]/30 bg-[#101113] py-2.5 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-1 focus:ring-[#FF4B32]"
+                  className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2.5 pl-10 pr-4 text-sm text-[#101113] placeholder-[#777777] outline-none transition focus:border-[#FF4B32] focus:bg-[#FFFFFF]"
                 />
               </div>
             </div>
@@ -118,12 +117,12 @@ const RegistrationPage = () => {
             <div>
               <label
                 htmlFor="reg-org"
-                className="block text-xs font-medium uppercase tracking-wider text-[#929DA7]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#101113]"
               >
                 Organization (optional)
               </label>
               <div className="relative mt-1.5">
-                <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
+                <Building2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
                 <input
                   id="reg-org"
                   type="text"
@@ -132,7 +131,7 @@ const RegistrationPage = () => {
                     setForm({ ...form, organization: e.target.value })
                   }
                   placeholder="Apex Live Events"
-                  className="w-full rounded-lg border border-[#929DA7]/30 bg-[#101113] py-2.5 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-1 focus:ring-[#FF4B32]"
+                  className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2.5 pl-10 pr-4 text-sm text-[#101113] placeholder-[#777777] outline-none transition focus:border-[#FF4B32] focus:bg-[#FFFFFF]"
                 />
               </div>
             </div>
@@ -140,12 +139,12 @@ const RegistrationPage = () => {
             <div>
               <label
                 htmlFor="reg-email"
-                className="block text-xs font-medium uppercase tracking-wider text-[#929DA7]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#101113]"
               >
                 Email address
               </label>
               <div className="relative mt-1.5">
-                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
                 <input
                   id="reg-email"
                   type="email"
@@ -154,7 +153,7 @@ const RegistrationPage = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="alex@example.com"
-                  className="w-full rounded-lg border border-[#929DA7]/30 bg-[#101113] py-2.5 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-1 focus:ring-[#FF4B32]"
+                  className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2.5 pl-10 pr-4 text-sm text-[#101113] placeholder-[#777777] outline-none transition focus:border-[#FF4B32] focus:bg-[#FFFFFF]"
                 />
               </div>
             </div>
@@ -162,12 +161,12 @@ const RegistrationPage = () => {
             <div>
               <label
                 htmlFor="reg-password"
-                className="block text-xs font-medium uppercase tracking-wider text-[#929DA7]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#101113]"
               >
                 Password
               </label>
               <div className="relative mt-1.5">
-                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
                 <input
                   id="reg-password"
                   type="password"
@@ -177,7 +176,7 @@ const RegistrationPage = () => {
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   placeholder="Minimum 8 characters"
-                  className="w-full rounded-lg border border-[#929DA7]/30 bg-[#101113] py-2.5 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-1 focus:ring-[#FF4B32]"
+                  className="w-full rounded-lg border border-[#DADADA] bg-[#F3F3F1] py-2.5 pl-10 pr-4 text-sm text-[#101113] placeholder-[#777777] outline-none transition focus:border-[#FF4B32] focus:bg-[#FFFFFF]"
                 />
               </div>
             </div>
@@ -200,11 +199,11 @@ const RegistrationPage = () => {
             </Button>
           </form>
 
-          <p className="text-xs text-[#777F87]">
+          <p className="text-xs text-[#777777]">
             New public accounts are registered with the attendee role.
           </p>
 
-          <p className="border-t border-[#929DA7]/15 pt-5 text-sm text-[#929DA7]">
+          <p className="border-t border-[#DADADA] pt-5 text-sm text-[#777777]">
             Already have an account?{' '}
             <Link
               to="/login"
@@ -216,14 +215,12 @@ const RegistrationPage = () => {
         </div>
       </div>
 
-      {/* Right Photography Panel */}
-      <div className="relative hidden overflow-hidden bg-[#101113] lg:col-span-6 lg:block">
+      <div className="relative hidden overflow-hidden border-l border-[#DADADA] bg-[#F3F3F1] lg:col-span-6 lg:block">
         <img
-          src={AUTH_SIDE_IMAGE}
-          alt="Vibrant live music stage"
-          className="h-full w-full object-cover opacity-85"
+          src={heroStage3d}
+          alt="Futuristic 3D sculptural concert stage"
+          className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#17191C] via-[#17191C]/20 to-transparent" />
       </div>
     </div>
   );

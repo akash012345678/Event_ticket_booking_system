@@ -26,10 +26,10 @@ const AnalyticsDateFilter = ({
   validationError = '',
 }) => {
   return (
-    <div className="space-y-3 rounded-2xl border border-[#929DA7]/15 bg-[#17191C]/80 p-4">
+    <div className="space-y-3 rounded-2xl border border-[#DADADA] bg-[#F3F3F1] p-4">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#929DA7]">
+          <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#777777]">
             <CalendarRange className="h-3.5 w-3.5 text-[#FF4B32]" />
             Range:
           </span>
@@ -40,8 +40,8 @@ const AnalyticsDateFilter = ({
               onClick={() => onRangeChange(opt.value)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 range === opt.value
-                  ? 'border-[#FF4B32]/45 bg-[#FF4B32]/15 text-[#FF7A66]'
-                  : 'border-[#929DA7]/15 bg-[#101113] text-[#929DA7] hover:border-[#929DA7]/25 hover:text-[#F5F3EF]'
+                  ? 'border-[#FF4B32]/45 bg-[#FF4B32]/10 text-[#E54029]'
+                  : 'border-[#DADADA] bg-[#F3F3F1] text-[#777777] hover:border-[#DADADA] hover:text-[#101113]'
               }`}
             >
               {opt.label}
@@ -51,7 +51,7 @@ const AnalyticsDateFilter = ({
 
         {showGranularity && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-xs font-medium text-[#929DA7]">View:</span>
+            <span className="mr-1 text-xs font-medium text-[#777777]">View:</span>
             {GRANULARITY_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
@@ -59,8 +59,8 @@ const AnalyticsDateFilter = ({
                 onClick={() => onGranularityChange(opt.value)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   granularity === opt.value
-                    ? 'border-[#FF4B32]/45 bg-[#FF4B32]/12 text-[#FF7A66]'
-                    : 'border-[#929DA7]/15 bg-[#101113] text-[#929DA7] hover:text-[#F5F3EF]'
+                    ? 'border-[#FF4B32]/45 bg-[#FF4B32]/10 text-[#E54029]'
+                    : 'border-[#DADADA] bg-[#F3F3F1] text-[#777777] hover:text-[#101113]'
                 }`}
               >
                 {opt.label}
@@ -71,11 +71,11 @@ const AnalyticsDateFilter = ({
       </div>
 
       {range === 'custom' && (
-        <div className="flex flex-wrap items-end gap-3 border-t border-[#929DA7]/12 pt-3">
+        <div className="flex flex-wrap items-end gap-3 border-t border-[#DADADA] pt-3">
           <div>
             <label
               htmlFor="analytics-start-date"
-              className="block text-[11px] font-medium uppercase tracking-wider text-[#929DA7]"
+              className="block text-[11px] font-medium uppercase tracking-wider text-[#777777]"
             >
               Start Date
             </label>
@@ -84,13 +84,13 @@ const AnalyticsDateFilter = ({
               type="date"
               value={startDate}
               onChange={(e) => onStartDateChange(e.target.value)}
-              className="mt-1 rounded-lg border border-[#929DA7]/25 bg-[#101113] px-3 py-1.5 text-xs text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-1.5 text-xs text-[#101113] focus:border-[#FF4B32] focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="analytics-end-date"
-              className="block text-[11px] font-medium uppercase tracking-wider text-[#929DA7]"
+              className="block text-[11px] font-medium uppercase tracking-wider text-[#777777]"
             >
               End Date
             </label>
@@ -99,11 +99,11 @@ const AnalyticsDateFilter = ({
               type="date"
               value={endDate}
               onChange={(e) => onEndDateChange(e.target.value)}
-              className="mt-1 rounded-lg border border-[#929DA7]/25 bg-[#101113] px-3 py-1.5 text-xs text-[#F5F3EF] focus:border-[#FF4B32] focus:outline-none"
+              className="mt-1 rounded-lg border border-[#DADADA] bg-[#F3F3F1] px-3 py-1.5 text-xs text-[#101113] focus:border-[#FF4B32] focus:outline-none"
             />
           </div>
           {validationError && (
-            <p className="text-xs text-rose-400">{validationError}</p>
+            <p className="text-xs text-rose-600">{validationError}</p>
           )}
         </div>
       )}

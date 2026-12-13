@@ -28,7 +28,7 @@ const CreateEventPage = () => {
       <div>
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#929DA7] hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#777777] hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Events</span>
@@ -36,7 +36,7 @@ const CreateEventPage = () => {
         <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
           Create Event
         </h1>
-        <p className="mt-1 text-sm text-[#929DA7]">
+        <p className="mt-1 text-sm text-[#777777]">
           Publish a new event with venue details, ticket pricing, and seat capacity.
         </p>
       </div>

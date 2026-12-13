@@ -2,27 +2,27 @@ import { useHealthCheck } from '../hooks/useHealthCheck';
 
 const STATUS_CONFIG = {
   online: {
-    dot: 'bg-emerald-400',
-    text: 'text-emerald-300',
-    border: 'border-emerald-500/25 bg-emerald-500/10',
+    dot: 'bg-emerald-500',
+    text: 'text-emerald-700',
+    border: 'border-emerald-200 bg-emerald-50',
     label: 'API Live',
   },
   degraded: {
-    dot: 'bg-amber-400',
-    text: 'text-amber-300',
-    border: 'border-amber-500/25 bg-amber-500/10',
+    dot: 'bg-amber-500',
+    text: 'text-amber-700',
+    border: 'border-amber-200 bg-amber-50',
     label: 'API Degraded',
   },
   offline: {
-    dot: 'bg-rose-400',
-    text: 'text-rose-300',
-    border: 'border-rose-500/25 bg-rose-500/10',
+    dot: 'bg-rose-500',
+    text: 'text-rose-700',
+    border: 'border-rose-200 bg-rose-50',
     label: 'API Offline',
   },
   checking: {
     dot: 'bg-[#FF4B32] animate-pulse',
-    text: 'text-[#929DA7]',
-    border: 'border-[#929DA7]/25 bg-[#292D32]',
+    text: 'text-[#777777]',
+    border: 'border-[#DADADA] bg-[#FFFFFF]',
     label: 'Connecting...',
   },
 };
@@ -33,7 +33,7 @@ const ApiStatusPill = () => {
 
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-[11px] font-medium ${cfg.border} ${cfg.text}`}
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold ${cfg.border} ${cfg.text}`}
       title="Backend /api/health status"
     >
       <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`} />

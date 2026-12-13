@@ -1,17 +1,17 @@
 const STYLES = {
-  confirmed: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30',
-  published: 'bg-[#FF4B32]/12 text-[#FF7A66] border-[#FF4B32]/30',
-  pending: 'bg-amber-500/12 text-amber-300 border-amber-500/30',
-  draft: 'bg-[#929DA7]/12 text-[#929DA7] border-[#929DA7]/25',
-  cancelled: 'bg-rose-500/12 text-rose-300 border-rose-500/30',
-  sample: 'bg-[#929DA7]/12 text-[#929DA7] border-[#929DA7]/25',
+  confirmed: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  published: 'bg-[#FF4B32]/10 text-[#E54029] border-[#FF4B32]/30',
+  pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  draft: 'bg-[#F3F3F1] text-[#777777] border-[#DADADA]',
+  cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
+  sample: 'bg-[#F3F3F1] text-[#777777] border-[#DADADA]',
 };
 
 const Badge = ({ variant = 'draft', children, className = '' }) => {
   const style = STYLES[variant] || STYLES.draft;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${style} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${style} ${className}`}
     >
       {children}
     </span>

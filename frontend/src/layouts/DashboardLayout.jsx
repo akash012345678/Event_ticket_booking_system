@@ -46,8 +46,8 @@ const GUEST_NAV = [{ to: '/events', label: 'Explore Events', icon: Compass }];
 const getNavClass = (isActive) =>
   `flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
     isActive
-      ? 'bg-[#FF4B32]/12 text-[#FF4B32] border border-[#FF4B32]/30'
-      : 'text-[#929DA7] hover:bg-[#292D32] hover:text-[#F5F3EF] border border-transparent'
+      ? 'bg-[#101113] text-[#FFFFFF]'
+      : 'text-[#777777] hover:bg-[#F3F3F1] hover:text-[#101113]'
   }`;
 
 const getInitials = (name) => {
@@ -96,7 +96,7 @@ const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
           <BrandLogo size="sm" />
         </div>
 
-        <p className="mt-7 px-3 text-[10px] font-semibold uppercase tracking-widest text-[#777F87]">
+        <p className="mt-7 px-3 text-[10px] font-bold uppercase tracking-widest text-[#777777]">
           Workspace
         </p>
 
@@ -111,7 +111,7 @@ const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
                 onClick={onNavigate}
                 className={getNavClass(active)}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={`h-4 w-4 ${active ? 'text-[#FF4B32]' : ''}`} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -119,39 +119,39 @@ const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-[#929DA7]/15 pt-4">
+      <div className="space-y-3 border-t border-[#DADADA] pt-4">
         {showBackToLanding && (
           <Link
             to="/"
             onClick={onNavigate}
-            className="flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-sm font-medium text-[#929DA7] transition-colors hover:bg-[#292D32] hover:text-[#F5F3EF]"
+            className="flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-sm font-medium text-[#777777] transition-colors hover:bg-[#F3F3F1] hover:text-[#101113]"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to Landing</span>
+            <span>Back to Home</span>
           </Link>
         )}
 
         {isAuthenticated && user ? (
-          <div className="rounded-xl border border-[#929DA7]/15 bg-[#17191C] p-3">
+          <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FF4B32]/15 text-xs font-bold text-[#FF4B32]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#101113] text-xs font-bold text-[#FF4B32]">
                 {getInitials(user.name)}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-[#F5F3EF]">
+                <p className="truncate text-xs font-bold text-[#101113]">
                   {user.name}
                 </p>
-                <p className="truncate text-[11px] text-[#777F87]">
+                <p className="truncate text-[11px] text-[#777777]">
                   {user.email}
                 </p>
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-[#929DA7]/12 pt-2.5">
+            <div className="mt-3 flex items-center justify-between border-t border-[#DADADA] pt-2.5">
               <Badge variant="published">{user.role}</Badge>
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#929DA7] transition-colors hover:text-[#FF4B32] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#777777] transition-colors hover:text-[#FF4B32] cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign out</span>
@@ -159,11 +159,11 @@ const SidebarContent = ({ user, isAuthenticated, onLogout, onNavigate }) => {
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-[#929DA7]/15 bg-[#17191C] p-3 text-center">
-            <p className="text-xs text-[#777F87]">Browsing as guest</p>
+          <div className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] p-3 text-center">
+            <p className="text-xs text-[#777777]">Browsing as guest</p>
             <Link
               to="/login"
-              className="mt-2 inline-block text-xs font-medium text-[#FF4B32] hover:underline"
+              className="mt-2 inline-block text-xs font-semibold text-[#FF4B32] hover:underline"
             >
               Sign in to your account
             </Link>
@@ -186,9 +186,9 @@ const DashboardLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#17191C] text-[#F5F3EF] lg:flex">
+    <div className="min-h-screen bg-[#F3F3F1] text-[#101113] lg:flex">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[#929DA7]/15 bg-[#101113] lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[#DADADA] bg-[#FFFFFF] lg:block">
         <div className="sticky top-0 h-screen">
           <SidebarContent
             user={user}
@@ -203,14 +203,14 @@ const DashboardLayout = () => {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#101113]/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#101113]/50 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 w-64 border-r border-[#929DA7]/20 bg-[#101113]">
+          <aside className="relative z-10 w-64 border-r border-[#DADADA] bg-[#FFFFFF]">
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="absolute right-3 top-4 rounded-lg p-1.5 text-[#929DA7] hover:bg-[#292D32] hover:text-[#F5F3EF] cursor-pointer"
+              className="absolute right-3 top-4 rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F3F1] hover:text-[#101113] cursor-pointer"
               aria-label="Close sidebar"
             >
               <X className="h-5 w-5" />
@@ -227,17 +227,17 @@ const DashboardLayout = () => {
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#929DA7]/15 bg-[#17191C]/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#DADADA] bg-[#F3F3F1]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg p-2 text-[#929DA7] hover:bg-[#292D32] hover:text-[#F5F3EF] lg:hidden cursor-pointer"
+              className="rounded-lg p-2 text-[#101113] hover:bg-[#101113]/5 lg:hidden cursor-pointer"
               aria-label="Open sidebar"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-display text-sm font-semibold tracking-tight text-[#F5F3EF]">
+            <span className="font-display text-sm font-bold uppercase tracking-wider text-[#101113]">
               VenueFlow
             </span>
           </div>

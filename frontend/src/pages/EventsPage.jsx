@@ -100,10 +100,10 @@ const EventsPage = () => {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-[#F5F3EF] sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#101113] sm:text-3xl">
             Events
           </h1>
-          <p className="mt-1 text-sm text-[#929DA7]">
+          <p className="mt-1 text-sm text-[#777777]">
             Browse live events, ticket pricing, and real-time seat availability.
           </p>
         </div>
@@ -122,13 +122,13 @@ const EventsPage = () => {
       <Card className="p-4 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777F87]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by event name or venue..."
-              className="w-full rounded-xl border border-[#929DA7]/25 bg-[#101113] py-2 pl-10 pr-4 text-sm text-[#F5F3EF] placeholder-[#777F87] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
+              className="w-full rounded-xl border border-[#DADADA] bg-[#F3F3F1] py-2 pl-10 pr-4 text-sm text-[#101113] placeholder-[#777777] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
             />
           </div>
 
@@ -141,7 +141,7 @@ const EventsPage = () => {
                 setPage(1);
               }}
               aria-label="Filter by date"
-              className="rounded-xl border border-[#929DA7]/25 bg-[#101113] px-3 py-2 text-xs text-[#F5F3EF] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
+              className="rounded-xl border border-[#DADADA] bg-[#F3F3F1] px-3 py-2 text-xs text-[#101113] outline-none transition focus:border-[#FF4B32] focus:ring-2 focus:ring-[#FF4B32]/25"
             />
             {(search || category !== 'All' || dateFilter) && (
               <Button variant="ghost" size="sm" onClick={resetFilters}>
@@ -159,8 +159,8 @@ const EventsPage = () => {
               onClick={() => handleCategoryChange(cat)}
               className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                 category === cat
-                  ? 'bg-[#FF4B32] text-[#F5F3EF]'
-                  : 'bg-[#101113] text-[#929DA7] border border-[#929DA7]/15 hover:text-[#F5F3EF] hover:border-[#929DA7]/25'
+                  ? 'bg-[#FF4B32] text-[#FFFFFF]'
+                  : 'bg-[#F3F3F1] text-[#777777] border border-[#DADADA] hover:text-[#101113] hover:border-[#DADADA]'
               }`}
             >
               {cat}
@@ -173,10 +173,10 @@ const EventsPage = () => {
       {error && (
         <div
           role="alert"
-          className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200 sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 sm:flex-row sm:items-center"
         >
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-5 w-5 shrink-0 text-rose-400" />
+            <AlertCircle className="h-5 w-5 shrink-0 text-rose-600" />
             <span>{error}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={loadEvents}>
@@ -233,7 +233,7 @@ const EventsPage = () => {
                   className="block group"
                 >
                   <Card hover className="flex h-full flex-col justify-between overflow-hidden">
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#929DA7]/15 bg-[#101113]">
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#DADADA] bg-[#F3F3F1]">
                       <img
                         src={getEventCoverImage(evt)}
                         alt={evt.name}
@@ -243,19 +243,19 @@ const EventsPage = () => {
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-lg border border-[#FF4B32]/20 bg-[#FF4B32]/12 px-2.5 py-0.5 text-xs font-medium text-[#FF7A66]">
+                          <span className="rounded-lg border border-[#FF4B32]/20 bg-[#FF4B32]/10 px-2.5 py-0.5 text-xs font-medium text-[#E54029]">
                             {evt.category}
                           </span>
-                          <span className="font-mono text-[11px] text-[#929DA7]">
+                          <span className="font-mono text-[11px] text-[#777777]">
                             {evt.eventCode}
                           </span>
                         </div>
 
-                        <h2 className="mt-3.5 font-display text-lg font-semibold text-[#F5F3EF] group-hover:text-[#FF7A66] transition-colors">
+                        <h2 className="mt-3.5 font-display text-lg font-semibold text-[#101113] group-hover:text-[#E54029] transition-colors">
                           {evt.name}
                         </h2>
 
-                        <div className="mt-3 space-y-1.5 text-xs text-[#929DA7]">
+                        <div className="mt-3 space-y-1.5 text-xs text-[#777777]">
                           <p className="flex items-center gap-2">
                             <CalendarDays className="h-3.5 w-3.5 text-[#FF4B32]" />
                             <span>{formatEventDate(evt.date)}</span>
@@ -267,19 +267,19 @@ const EventsPage = () => {
                         </div>
                       </div>
 
-                      <div className="mt-6 border-t border-[#929DA7]/15 pt-4">
+                      <div className="mt-6 border-t border-[#DADADA] pt-4">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#929DA7]">
+                          <span className="text-[#777777]">
                             {formatNumber(evt.availableSeats)} of{' '}
                             {formatNumber(evt.totalSeats)} seats left
                           </span>
-                          <span className="font-semibold text-[#F5F3EF]">
+                          <span className="font-semibold text-[#101113]">
                             {evt.ticketPrice === 0
                               ? 'Free'
                               : formatCurrency(evt.ticketPrice)}
                           </span>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#17191C]">
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F3F1]">
                           <div
                             className="h-full rounded-full bg-gradient-to-r from-[#FF4B32] to-[#FF7A66]"
                             style={{ width: `${pct}%` }}
@@ -295,10 +295,10 @@ const EventsPage = () => {
 
           {/* Pagination */}
           {pagination.totalPages > 1 && (
-            <div className="flex flex-col items-center justify-between gap-3 border-t border-[#929DA7]/15 pt-4 text-xs text-[#929DA7] sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-[#DADADA] pt-4 text-xs text-[#777777] sm:flex-row">
               <span>
-                Showing page <strong className="text-[#F5F3EF]">{pagination.page}</strong> of{' '}
-                <strong className="text-[#F5F3EF]">{pagination.totalPages}</strong> (
+                Showing page <strong className="text-[#101113]">{pagination.page}</strong> of{' '}
+                <strong className="text-[#101113]">{pagination.totalPages}</strong> (
                 {formatNumber(pagination.total)} total events)
               </span>
               <div className="flex items-center gap-2">
