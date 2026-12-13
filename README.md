@@ -346,8 +346,8 @@ cd backend
 npm test
 ```
 Runs sequentially (`node --test --test-concurrency=1`) so live Atlas transaction suites do not interfere with each other.
-- **Latest Result:** **47 / 47 passed** (10 suites, 0 failed)
-- Covers: auth & JWT helpers, RBAC middleware, event CRUD & validation, real MongoDB transaction commit/rollback, concurrent booking oversell protection, repeated/concurrent cancellation seat restoration, active-booking event deletion guard, organizer analytics isolation & date filters, admin user/event/booking management, and customer summary/profile/password flows.
+- **Latest Result:** **49 / 49 passed** (10 suites, 0 failed)
+- Covers: auth & JWT helpers, RBAC middleware, event CRUD & validation (including `minPrice`/`maxPrice` range filtering), real MongoDB transaction commit/rollback, concurrent booking oversell protection, past-event booking & cancellation guards, repeated/concurrent cancellation seat restoration, active-booking event deletion guard, organizer analytics isolation & date filters, admin user/event/booking management, and customer summary/profile/password flows.
 
 ### Frontend Tests (Vitest + React Testing Library)
 ```bash
@@ -364,6 +364,8 @@ cd frontend
 npm run lint    # oxlint: 0 errors, 11 pre-existing set-state-in-effect warnings
 npm run build   # vite build: succeeded with route-level code splitting
 ```
+
+For full suite breakdowns and Red-Green-Refactor evidence, see [TEST_REPORT.md](TEST_REPORT.md).
 
 ---
 
@@ -413,7 +415,9 @@ Customer booking history showing booking references, event details, quantities, 
 
 ## 13. My AI Usage
 
-This project was developed with assistance from two AI tools:
+This project was developed with assistance from two AI tools: **ChatGPT** and **Antigravity**. For the full breakdown of tool responsibilities, developer involvement, and reflection, see [AI_ASSISTANCE.md](AI_ASSISTANCE.md).
+
+> Complete, original, unedited AI conversation histories are required separately in the root `prompts/` folder (not yet committed).
 
 ### ChatGPT
 - Used for architecture planning, milestone breakdown, requirement reviews, drafting prompts/checklists, and reasoning through edge cases (such as transaction safety, RBAC isolation, and assessment readiness).
